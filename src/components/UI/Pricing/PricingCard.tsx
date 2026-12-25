@@ -174,17 +174,17 @@ export default function PricingCard({
       >
         <Typography
           variant="h5"
-          fontWeight="bold"
           align="center"
           sx={{
+            fontWeight: "bold",
             position: "relative",
             zIndex: 1,
+
             textShadow: (theme) =>
               theme.palette.mode === "dark" && color !== "default"
                 ? "0 1px 2px rgba(0,0,0,0.3)"
-                : "none",
-          }}
-        >
+                : "none"
+          }}>
           {title}
         </Typography>
         <Typography
@@ -227,34 +227,36 @@ export default function PricingCard({
             <Typography
               variant="h3"
               component="span"
-              fontWeight="bold"
               sx={{
+                fontWeight: "bold",
+
                 background: (theme) =>
                   theme.palette.mode === "dark"
                     ? "linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%)"
                     : "inherit",
+
                 backgroundClip: (theme) =>
                   theme.palette.mode === "dark" ? "text" : "inherit",
+
                 WebkitBackgroundClip: (theme) =>
                   theme.palette.mode === "dark" ? "text" : "inherit",
+
                 color: (theme) =>
-                  theme.palette.mode === "dark" ? "transparent" : "inherit",
-              }}
-            >
+                  theme.palette.mode === "dark" ? "transparent" : "inherit"
+              }}>
               ${price}
             </Typography>
             <Typography
               variant="body1"
               component="span"
-              color="text.secondary"
-              ml={1}
               sx={{
+                ml: 1,
+
                 color: (theme) =>
                   theme.palette.mode === "dark"
                     ? "rgba(255, 255, 255, 0.7)"
-                    : "text.secondary",
-              }}
-            >
+                    : "text.secondary"
+              }}>
               {period}
             </Typography>
           </Box>
@@ -314,15 +316,17 @@ export default function PricingCard({
               </ListItemIcon>
               <ListItemText
                 primary={feature}
-                primaryTypographyProps={{
-                  variant: "body2",
-                  color: "text.primary",
-                  sx: {
-                    color: (theme) =>
-                      theme.palette.mode === "dark"
-                        ? "rgba(255, 255, 255, 0.9)"
-                        : "text.primary",
-                  },
+                slotProps={{
+                  primary: {
+                    variant: "body2",
+                    color: "text.primary",
+                    sx: {
+                      color: (theme) =>
+                        theme.palette.mode === "dark"
+                          ? "rgba(255, 255, 255, 0.9)"
+                          : "text.primary",
+                    },
+                  }
                 }}
               />
             </ListItem>

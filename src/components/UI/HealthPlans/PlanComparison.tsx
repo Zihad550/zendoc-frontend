@@ -96,7 +96,9 @@ export default function PlanComparison({ plans }: PlanComparisonProps) {
                 borderBottom: `1px solid ${theme.palette.divider}`,
               }}
             >
-              <Typography variant="subtitle1" fontWeight="medium">
+              <Typography variant="subtitle1" sx={{
+                fontWeight: "medium"
+              }}>
                 {feature}
               </Typography>
             </AccordionSummary>
@@ -143,9 +145,10 @@ export default function PlanComparison({ plans }: PlanComparisonProps) {
                     )}
                     <Typography
                       variant="subtitle2"
-                      fontWeight="bold"
-                      sx={{ mb: 1 }}
-                    >
+                      sx={{
+                        fontWeight: "bold",
+                        mb: 1
+                      }}>
                       {plans[index].name}
                     </Typography>
                     <Box sx={{ mt: 1 }}>
@@ -180,7 +183,11 @@ export default function PlanComparison({ plans }: PlanComparisonProps) {
             <HeaderTableCell></HeaderTableCell>
             {planTypes.map((planType, index) => (
               <HeaderTableCell key={planType + index} align="center">
-                <Box position="relative" py={1}>
+                <Box
+                  sx={{
+                    position: "relative",
+                    py: 1
+                  }}>
                   {index === 1 && (
                     <Chip
                       label="Recommended"
@@ -196,13 +203,17 @@ export default function PlanComparison({ plans }: PlanComparisonProps) {
                       }}
                     />
                   )}
-                  <Typography variant="h6" component="div" fontWeight="bold">
+                  <Typography variant="h6" component="div" sx={{
+                    fontWeight: "bold"
+                  }}>
                     {plans[index].name}
                   </Typography>
                   <Typography
                     variant="subtitle1"
                     color="primary"
-                    fontWeight="bold"
+                    sx={{
+                      fontWeight: "bold"
+                    }}
                   >
                     ${plans[index].price}
                     {plans[index].period}

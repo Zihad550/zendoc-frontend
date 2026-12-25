@@ -42,7 +42,7 @@ export default function PHFullScreenModal({
             aria-labelledby='customized-dialog-title'
             open={open}
             sx={{ ...sx }}
-            TransitionComponent={Transition}
+            slots={{ transition: Transition }}
          >
             <DialogTitle
                sx={{ color: 'primary.main', background: '#f4f7fe' }}

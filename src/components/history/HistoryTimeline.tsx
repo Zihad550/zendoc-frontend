@@ -262,18 +262,20 @@ const HistoryTimeline = () => {
                 />
                 <Typography
                   variant="body2"
-                  fontWeight={activeEvent.id === event.id ? 700 : 400}
                   sx={{
+                    fontWeight: activeEvent.id === event.id ? 700 : 400,
+
                     color: activeEvent.id === event.id
                       ? (theme.palette.mode === 'dark' ? '#64b5f6' : "primary.main")
                       : (theme.palette.mode === 'dark' ? 'rgba(255, 255, 255, 0.7)' : "text.secondary"),
+
                     whiteSpace: "nowrap",
                     fontSize: { xs: "0.7rem", sm: "0.8rem", md: "0.875rem" },
+
                     textShadow: theme.palette.mode === 'dark' && activeEvent.id === event.id 
                       ? '0 0 8px rgba(100, 181, 246, 0.3)' 
-                      : 'none',
-                  }}
-                >
+                      : 'none'
+                  }}>
                   {event.year}
                 </Typography>
               </Box>
@@ -282,7 +284,9 @@ const HistoryTimeline = () => {
         </Box>
 
         {/* Event Details */}
-        <Grid container spacing={4} alignItems="center">
+        <Grid container spacing={4} sx={{
+          alignItems: "center"
+        }}>
           <Grid size={{ xs: 12, md: 6 }}>
             <Paper
               elevation={0}
@@ -368,7 +372,9 @@ const HistoryTimeline = () => {
                   zIndex: 1,
                 }}
               >
-                <Typography variant="subtitle1" fontWeight={600}>
+                <Typography variant="subtitle1" sx={{
+                  fontWeight: 600
+                }}>
                   Key Achievement: {activeEvent.achievement}
                 </Typography>
               </Box>

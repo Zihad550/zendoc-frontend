@@ -109,9 +109,10 @@ export default function FaqAccordion({ faqs }: FaqAccordionProps) {
           >
             <Typography
               variant="body1"
-              color="text.secondary"
-              sx={{ lineHeight: 1.7 }}
-            >
+              sx={{
+                color: "text.secondary",
+                lineHeight: 1.7
+              }}>
               {faq.answer}
             </Typography>
           </AccordionDetails>

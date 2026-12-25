@@ -172,8 +172,10 @@ const CoreValuesSection = () => {
                 <Typography
                   variant="h5"
                   align="center"
-                  fontWeight={600}
                   gutterBottom
+                  sx={{
+                    fontWeight: 600
+                  }}
                 >
                   {value.title}
                 </Typography>

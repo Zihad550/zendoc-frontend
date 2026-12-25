@@ -2,7 +2,7 @@
 import SectionTitle from "@/components/Shared/SectionTitle";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
 import AssignmentIcon from "@mui/icons-material/Assignment";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import DateRangeIcon from "@mui/icons-material/DateRange";
 import {
   alpha,
@@ -118,7 +118,12 @@ export default function TermsConditionsContent() {
                 boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
               }}
             >
-              <Typography variant="h6" fontWeight="bold" mb={3}>
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWeight: "bold",
+                  mb: 3
+                }}>
                 Quick Navigation
               </Typography>
 
@@ -128,7 +133,9 @@ export default function TermsConditionsContent() {
                 <AssignmentIcon
                   sx={{ color: "text.secondary", mr: 1, fontSize: 20 }}
                 />
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   Last reviewed: June 15, 2025
                 </Typography>
               </Box>
@@ -175,9 +182,13 @@ export default function TermsConditionsContent() {
                     </ListItemIcon>
                     <ListItemText
                       primary={section.title}
-                      primaryTypographyProps={{
-                        fontSize: "0.9rem",
-                        fontWeight: activeSection === section.id ? 600 : 400,
+                      slotProps={{
+                        primary: {
+                          sx: {
+                            fontSize: "0.9rem",
+                            fontWeight: activeSection === section.id ? 600 : 400,
+                          },
+                        },
                       }}
                     />
                   </ListItemButton>
@@ -186,7 +197,12 @@ export default function TermsConditionsContent() {
 
               <Divider sx={{ my: 3 }} />
 
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mb: 2
+                }}>
                 Have legal questions?
               </Typography>
 
@@ -243,7 +259,9 @@ export default function TermsConditionsContent() {
             >
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <DateRangeIcon sx={{ color: "text.secondary", mr: 1 }} />
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   <strong>Effective Date:</strong> July 1, 2025
                 </Typography>
               </Box>
@@ -361,12 +379,15 @@ export default function TermsConditionsContent() {
                       <Box>
                         <Typography
                           variant="subtitle1"
-                          fontWeight={600}
-                          mb={0.5}
-                        >
+                          sx={{
+                            fontWeight: 600,
+                            mb: 0.5
+                          }}>
                           {item.title}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{
+                          color: "text.secondary"
+                        }}>
                           {item.description}
                         </Typography>
                       </Box>
@@ -388,14 +409,22 @@ export default function TermsConditionsContent() {
                   mb: 2,
                 }}
               />
-              <Typography variant="h5" fontWeight="bold" mb={2}>
+              <Typography
+                variant="h5"
+                sx={{
+                  fontWeight: "bold",
+                  mb: 2
+                }}>
                 We{"'"}re Here to Assist
               </Typography>
               <Typography
                 variant="body1"
-                color="text.secondary"
-                sx={{ maxWidth: 700, mx: "auto", mb: 3 }}
-              >
+                sx={{
+                  color: "text.secondary",
+                  maxWidth: 700,
+                  mx: "auto",
+                  mb: 3
+                }}>
                 If you have any questions about these terms or need further
                 assistance, please reach out to our Legal Team.
               </Typography>

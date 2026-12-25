@@ -13,15 +13,21 @@ const StyledInformationBox = styled(Box)(({ theme }) => ({
 const DoctorInformation = ({ data }: any) => {
    return (
       <>
-         <Typography variant='h5' color='primary.main' mb={2}>
+         <Typography
+            variant='h5'
+            sx={{
+               color: 'primary.main',
+               mb: 2
+            }}>
             Personal Information
          </Typography>
 
          <Stack
             direction={{ xs: 'column', md: 'row' }}
-            gap={2}
-            flexWrap={'wrap'}
-         >
+            sx={{
+               gap: 2,
+               flexWrap: 'wrap'
+            }}>
             <StyledInformationBox>
                <Typography color='secondary' variant='caption'>
                   Role
@@ -54,14 +60,20 @@ const DoctorInformation = ({ data }: any) => {
             </StyledInformationBox>
          </Stack>
 
-         <Typography variant='h5' my={2} color={'primary.main'}>
+         <Typography
+            variant='h5'
+            sx={{
+               my: 2,
+               color: 'primary.main'
+            }}>
             Professional Information
          </Typography>
          <Stack
             direction={{ xs: 'column', md: 'row' }}
-            flexWrap={'wrap'}
-            gap={2}
-         >
+            sx={{
+               flexWrap: 'wrap',
+               gap: 2
+            }}>
             <StyledInformationBox>
                <Typography variant='caption' color='secondary'>
                   Anointment Fee

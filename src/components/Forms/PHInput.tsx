@@ -54,9 +54,11 @@ const PHInput = ({
           disabled={disabled}
           multiline={multiline}
           rows={rows}
-          InputProps={{
-            startAdornment: startAdornment,
-            endAdornment: endAdornment,
+          slotProps={{
+            input: {
+              startAdornment: startAdornment,
+              endAdornment: endAdornment,
+            }
           }}
         />
       )}

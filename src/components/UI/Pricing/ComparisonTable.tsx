@@ -490,7 +490,12 @@ export default function ComparisonTable({ isAnnual }: ComparisonTableProps) {
             <HeaderTableCell></HeaderTableCell>
             {plans.map((plan) => (
               <HeaderTableCell key={plan.id} align="center">
-                <Box position="relative" py={1} sx={{ zIndex: 1 }}>
+                <Box
+                  sx={{
+                    position: "relative",
+                    py: 1,
+                    zIndex: 1
+                  }}>
                   {plan.recommended && (
                     <Chip
                       label="Recommended"
@@ -514,32 +519,34 @@ export default function ComparisonTable({ isAnnual }: ComparisonTableProps) {
                       }}
                     />
                   )}
-                  <Typography 
-                    variant="h6" 
-                    component="div" 
-                    fontWeight="bold"
+                  <Typography
+                    variant="h6"
+                    component="div"
                     sx={{
+                      fontWeight: "bold",
+
                       color: theme.palette.mode === 'dark' 
                         ? '#e3f2fd' 
                         : 'inherit',
+
                       position: 'relative',
                       zIndex: 1
-                    }}
-                  >
+                    }}>
                     {plan.name}
                   </Typography>
                   <Typography
                     variant="subtitle1"
                     color="primary"
-                    fontWeight="bold"
                     sx={{
+                      fontWeight: "bold",
+
                       color: theme.palette.mode === 'dark' 
                         ? '#64b5f6' 
                         : 'primary.main',
+
                       position: 'relative',
                       zIndex: 1
-                    }}
-                  >
+                    }}>
                     {plan.price}
                   </Typography>
                 </Box>

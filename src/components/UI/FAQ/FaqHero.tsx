@@ -1,7 +1,7 @@
 import HeroSection from "@/components/Shared/HeroSection";
 import { FeatureItem } from "@/components/Shared/HeroSection/HeroSection";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import QuestionAnswerIcon from "@mui/icons-material/QuestionAnswer";
 import VerifiedIcon from "@mui/icons-material/Verified";
 

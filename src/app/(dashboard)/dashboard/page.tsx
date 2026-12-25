@@ -227,7 +227,9 @@ const DashboardHomePage = () => {
       <Container maxWidth="xl" sx={{ position: "relative", zIndex: 1, py: 3 }}>
         {/* Welcome Header */}
         <Box sx={{ mb: 4 }}>
-          <Grid container spacing={3} alignItems="center">
+          <Grid container spacing={3} sx={{
+            alignItems: "center"
+          }}>
             <Grid size={{ xs: 12, md: 8 }}>
               <Box>
                 <Typography

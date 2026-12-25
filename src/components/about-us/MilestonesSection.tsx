@@ -98,14 +98,17 @@ const MilestonesSection = () => {
                 textAlign: { xs: 'left', md: index % 2 === 0 ? 'right' : 'left' }
               }}
             >
-              <Typography 
-                variant="h4" 
-                color="primary.main" 
-                fontWeight={700}
-              >
+              <Typography
+                variant="h4"
+                sx={{
+                  color: "primary.main",
+                  fontWeight: 700
+                }}>
                 {milestone.year}
               </Typography>
-              <Typography variant="h5" fontWeight={600} gutterBottom>
+              <Typography variant="h5" gutterBottom sx={{
+                fontWeight: 600
+              }}>
                 {milestone.title}
               </Typography>
               <Typography color="textSecondary">

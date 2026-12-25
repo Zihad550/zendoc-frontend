@@ -209,7 +209,9 @@ export default function ConsultationPage() {
                 <Typography variant="h5" gutterBottom>
                   Thank you for your booking!
                 </Typography>
-                <Typography variant="body1" paragraph>
+                <Typography variant="body1" sx={{
+                  marginBottom: "16px"
+                }}>
                   Your consultation has been scheduled. You will receive a
                   confirmation email shortly.
                 </Typography>

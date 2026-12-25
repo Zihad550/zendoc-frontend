@@ -197,7 +197,9 @@ const HistoryFounders = () => {
         </Box>
 
         {/* Founders Grid */}
-        <Grid container spacing={4} justifyContent="center">
+        <Grid container spacing={4} sx={{
+          justifyContent: "center"
+        }}>
           {founders.map((founder) => (
             <Grid size={{ xs: 12, md: 4 }} key={founder.id}>
               <Paper

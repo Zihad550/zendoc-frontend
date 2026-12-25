@@ -262,21 +262,23 @@ export default function FaqPage() {
             value={searchQuery}
             onChange={handleSearchChange}
             variant="outlined"
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon color="primary" />
-                </InputAdornment>
-              ),
-              sx: {
-                borderRadius: 2,
-                bgcolor: "background.paper",
-                boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
-                "&:hover": {
-                  boxShadow: "0 6px 25px rgba(0,0,0,0.1)",
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon color="primary" />
+                  </InputAdornment>
+                ),
+                sx: {
+                  borderRadius: 2,
+                  bgcolor: "background.paper",
+                  boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
+                  "&:hover": {
+                    boxShadow: "0 6px 25px rgba(0,0,0,0.1)",
+                  },
+                  transition: "box-shadow 0.3s ease",
                 },
-                transition: "box-shadow 0.3s ease",
-              },
+              }
             }}
           />
         </Box>

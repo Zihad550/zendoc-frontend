@@ -62,7 +62,9 @@ const Profile = () => {
                 />
               )}
             </Box>
-            <Box my={3}>
+            <Box sx={{
+              my: 3
+            }}>
               {updating ? (
                 <p>Uploading...</p>
               ) : (

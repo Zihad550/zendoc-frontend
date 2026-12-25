@@ -55,7 +55,9 @@ const DoctorScheduleModal = ({ open, setOpen }: TProps) => {
 
   return (
     <PHModal open={open} setOpen={setOpen} title="Create Doctor Schedule">
-      <Stack direction={"column"} gap={2}>
+      <Stack direction={"column"} sx={{
+        gap: 2
+      }}>
         <LocalizationProvider dateAdapter={AdapterDayjs}>
           <DatePicker
             label="Controlled picker"

@@ -299,7 +299,9 @@ const NotificationSettingsTab = () => {
             <NotificationsIcon color="primary" />
             Notification Settings
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             Customize how and when you receive notifications to stay informed
             about your health
           </Typography>
@@ -347,9 +349,10 @@ const NotificationSettingsTab = () => {
                           <ListItemText
                             primary={item.label}
                             secondary={item.description}
-                            primaryTypographyProps={{ fontWeight: 500 }}
-                            secondaryTypographyProps={{ fontSize: "0.875rem" }}
-                          />
+                            slotProps={{
+                              primary: { sx: { fontWeight: 500 } },
+                              secondary: { sx: { fontSize: "0.875rem" } },
+                            }} />
                           <ListItemSecondaryAction>
                             <Switch
                               checked={

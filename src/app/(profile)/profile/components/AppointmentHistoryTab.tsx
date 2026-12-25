@@ -225,7 +225,9 @@ const AppointmentHistoryTab = () => {
                     <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                       Appointment History
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       View and manage your past and upcoming appointments
                     </Typography>
                   </Box>
@@ -256,12 +258,14 @@ const AppointmentHistoryTab = () => {
                             : "rgba(255, 255, 255, 0.8)",
                       },
                     }}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Search />
-                        </InputAdornment>
-                      ),
+                    slotProps={{
+                      input: {
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Search />
+                          </InputAdornment>
+                        ),
+                      }
                     }}
                   />
 
@@ -405,9 +409,11 @@ const AppointmentHistoryTab = () => {
                             </Typography>
                             <Typography
                               variant="caption"
-                              color="text.secondary"
-                              sx={{ display: "block", mb: 1 }}
-                            >
+                              sx={{
+                                color: "text.secondary",
+                                display: "block",
+                                mb: 1
+                              }}>
                               {new Date(appointment.date).toLocaleDateString(
                                 "en-US",
                                 {
@@ -473,9 +479,10 @@ const AppointmentHistoryTab = () => {
                               </Typography>
                               <Typography
                                 variant="body2"
-                                color="text.secondary"
-                                sx={{ mb: 1 }}
-                              >
+                                sx={{
+                                  color: "text.secondary",
+                                  mb: 1
+                                }}>
                                 {appointment.specialty}
                               </Typography>
                               <Box
@@ -522,7 +529,9 @@ const AppointmentHistoryTab = () => {
                                 />
                                 <Typography
                                   variant="body2"
-                                  color="text.secondary"
+                                  sx={{
+                                    color: "text.secondary"
+                                  }}
                                 >
                                   {appointment.location}
                                 </Typography>
@@ -547,7 +556,9 @@ const AppointmentHistoryTab = () => {
                                 />
                                 <Typography
                                   variant="body2"
-                                  color="text.secondary"
+                                  sx={{
+                                    color: "text.secondary"
+                                  }}
                                 >
                                   Duration: {appointment.duration}
                                 </Typography>
@@ -569,7 +580,9 @@ const AppointmentHistoryTab = () => {
                                 >
                                   <Typography
                                     variant="body2"
-                                    color="text.secondary"
+                                    sx={{
+                                      color: "text.secondary"
+                                    }}
                                   >
                                     Rating:
                                   </Typography>
@@ -583,17 +596,18 @@ const AppointmentHistoryTab = () => {
                               {appointment.notes && (
                                 <Typography
                                   variant="body2"
-                                  color="text.secondary"
                                   sx={{
+                                    color: "text.secondary",
                                     fontStyle: "italic",
                                     p: 1,
+
                                     bgcolor:
                                       theme.palette.mode === "dark"
                                         ? "rgba(255, 255, 255, 0.05)"
                                         : "rgba(0, 0, 0, 0.05)",
-                                    borderRadius: 1,
-                                  }}
-                                >
+
+                                    borderRadius: 1
+                                  }}>
                                   Notes: {appointment.notes}
                                 </Typography>
                               )}

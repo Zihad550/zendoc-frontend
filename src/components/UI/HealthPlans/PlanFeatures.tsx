@@ -176,11 +176,18 @@ export default function PlanFeatures({ category }: PlanFeaturesProps) {
                 {feature.icon}
               </Avatar>
 
-              <Typography variant="h6" fontWeight="bold" sx={{ mb: 1 }}>
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWeight: "bold",
+                  mb: 1
+                }}>
                 {feature.title}
               </Typography>
 
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{
+                color: "text.secondary"
+              }}>
                 {feature.description}
               </Typography>
             </Paper>

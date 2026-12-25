@@ -239,8 +239,7 @@ const MissionVisionSection = () => {
                 },
               }}
             >
-              <Typography 
-                paragraph 
+              <Typography
                 sx={{ 
                   fontSize: "1.1rem", 
                   mb: 3,
@@ -250,25 +249,25 @@ const MissionVisionSection = () => {
                   position: 'relative',
                   zIndex: 1,
                   lineHeight: 1.7,
-                }}
-              >
+                }}>
                 At ZenDoc, our mission is to provide high-quality,
                 patient-centered healthcare services that are accessible to all.
                 We believe that healthcare should be personalized, convenient,
                 and focused on your unique needs.
               </Typography>
-              <Typography 
-                paragraph 
-                sx={{ 
+              <Typography
+                sx={{
                   fontSize: "1.1rem",
+
                   color: theme.palette.mode === 'dark' 
                     ? 'rgba(255, 255, 255, 0.85)' 
                     : 'inherit',
+
                   position: 'relative',
                   zIndex: 1,
                   lineHeight: 1.7,
-                }}
-              >
+                  marginBottom: "16px"
+                }}>
                 Through innovation, compassion, and excellence in medical
                 practice, we strive to improve the health and well-being of the
                 communities we serve. Our team of dedicated healthcare
@@ -305,8 +304,7 @@ const MissionVisionSection = () => {
                 },
               }}
             >
-              <Typography 
-                paragraph 
+              <Typography
                 sx={{ 
                   fontSize: "1.1rem", 
                   mb: 3,
@@ -316,26 +314,26 @@ const MissionVisionSection = () => {
                   position: 'relative',
                   zIndex: 1,
                   lineHeight: 1.7,
-                }}
-              >
+                }}>
                 Our vision is to become the leading healthcare provider,
                 recognized for excellence in patient care, technological
                 innovation, and community health improvement. We envision a
                 future where quality healthcare is available to everyone,
                 regardless of location or circumstances.
               </Typography>
-              <Typography 
-                paragraph 
-                sx={{ 
+              <Typography
+                sx={{
                   fontSize: "1.1rem",
+
                   color: theme.palette.mode === 'dark' 
                     ? 'rgba(255, 255, 255, 0.85)' 
                     : 'inherit',
+
                   position: 'relative',
                   zIndex: 1,
                   lineHeight: 1.7,
-                }}
-              >
+                  marginBottom: "16px"
+                }}>
                 By integrating cutting-edge technology with compassionate care,
                 we aim to create a healthcare ecosystem that addresses the
                 evolving needs of our patients, while setting new standards in

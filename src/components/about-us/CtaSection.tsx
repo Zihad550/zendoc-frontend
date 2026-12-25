@@ -101,10 +101,11 @@ const CtaSection = () => {
       >
         <Typography
           variant="h3"
-          fontWeight={700}
           gutterBottom
           sx={{
+            fontWeight: 700,
             fontSize: { xs: "2rem", md: "2.5rem" },
+
             // Dark theme gradient text
             ...(theme.palette.mode === "dark" && {
               background: "linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%)",
@@ -112,13 +113,13 @@ const CtaSection = () => {
               WebkitTextFillColor: "transparent",
               textShadow: "0 4px 8px rgba(0,0,0,0.3)",
             }),
+
             // Light theme normal text
             ...(theme.palette.mode === "light" && {
               color: "white",
               textShadow: "0 2px 4px rgba(0,0,0,0.2)",
-            }),
-          }}
-        >
+            })
+          }}>
           Ready to Experience Better Healthcare?
         </Typography>
         <Typography

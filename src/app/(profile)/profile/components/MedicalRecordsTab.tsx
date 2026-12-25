@@ -173,7 +173,9 @@ const MedicalRecordsTab = () => {
                   <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                     Vital Signs
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     Your latest health metrics
                   </Typography>
                 </Box>
@@ -235,9 +237,10 @@ const MedicalRecordsTab = () => {
                         />
                         <Typography
                           variant="caption"
-                          color="text.secondary"
-                          display="block"
-                        >
+                          sx={{
+                            color: "text.secondary",
+                            display: "block"
+                          }}>
                           Last checked: {vital.lastChecked}
                         </Typography>
                       </Paper>
@@ -289,7 +292,9 @@ const MedicalRecordsTab = () => {
                   <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                     Allergies
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     Known allergic reactions
                   </Typography>
                 </Box>
@@ -402,7 +407,9 @@ const MedicalRecordsTab = () => {
                   <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                     Current Medications
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     Active prescriptions
                   </Typography>
                 </Box>
@@ -447,12 +454,16 @@ const MedicalRecordsTab = () => {
                         }
                         secondary={
                           <Box>
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" sx={{
+                              color: "text.secondary"
+                            }}>
                               {medication.dosage} - {medication.frequency}
                             </Typography>
                             <Typography
                               variant="caption"
-                              color="text.secondary"
+                              sx={{
+                                color: "text.secondary"
+                              }}
                             >
                               Prescribed: {medication.prescribed}
                             </Typography>
@@ -508,7 +519,9 @@ const MedicalRecordsTab = () => {
                   <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                     Lab Results
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     Recent test results and reports
                   </Typography>
                 </Box>

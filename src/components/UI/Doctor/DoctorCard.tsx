@@ -10,21 +10,23 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
   return (
     <Stack
       direction={{ xs: "column", lg: "row" }}
-      gap={2}
-      sx={{ width: "100%" }}
-    >
+      sx={{
+        gap: 2,
+        width: "100%"
+      }}>
       <Stack
         direction={{ xs: "column", sm: "row" }}
-        flex={1}
-        gap={{ xs: 2, sm: 3 }}
         sx={{
+          flex: 1,
+          gap: { xs: 2, sm: 3 },
           minHeight: { xs: "auto", sm: 235 },
+
           bgcolor: (theme) =>
             theme.palette.mode === "dark" ? "#1E2139" : "white",
+
           p: { xs: 2, sm: 3 },
-          borderRadius: 1,
-        }}
-      >
+          borderRadius: 1
+        }}>
         <Box
           sx={{
             width: { xs: "100%", sm: 150, md: 190 },
@@ -53,16 +55,20 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
             }}
           />
         </Box>
-        <Stack flex={1} justifyContent="space-between" sx={{ minWidth: 0 }}>
+        <Stack
+          sx={{
+            flex: 1,
+            justifyContent: "space-between",
+            minWidth: 0
+          }}>
           <Box sx={{ flex: 1 }}>
             <Typography
               variant="h6"
-              fontWeight={600}
               sx={{
+                fontWeight: 600,
                 fontSize: { xs: "1.1rem", sm: "1.25rem" },
-                wordBreak: "break-word",
-              }}
-            >
+                wordBreak: "break-word"
+              }}>
               {doctor?.name}
             </Typography>
             <Typography
@@ -106,16 +112,18 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
           />
           <Stack
             direction={{ xs: "column", sm: "row" }}
-            justifyContent="space-between"
-            alignItems={{ xs: "flex-start", sm: "center" }}
-            gap={{ xs: 2, sm: 0 }}
-          >
+            sx={{
+              justifyContent: "space-between",
+              alignItems: { xs: "flex-start", sm: "center" },
+              gap: { xs: 2, sm: 0 }
+            }}>
             <Box>
               <Stack
                 direction={{ xs: "column", sm: "row" }}
-                alignItems={{ xs: "flex-start", sm: "center" }}
-                gap={{ xs: 0, sm: 1 }}
-              >
+                sx={{
+                  alignItems: { xs: "flex-start", sm: "center" },
+                  gap: { xs: 0, sm: 1 }
+                }}>
                 <Typography
                   variant="h6"
                   sx={{
@@ -135,7 +143,9 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
                   (incl. Vat)
                 </Typography>
               </Stack>
-              <Typography variant="caption" color="secondary.main">
+              <Typography variant="caption" sx={{
+                color: "secondary.main"
+              }}>
                 Per consultation
               </Typography>
             </Box>
@@ -158,11 +168,14 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
           borderRadius: 1,
         }}
       >
-        <Box flex={1}>
+        <Box sx={{
+          flex: 1
+        }}>
           <Typography
-            color="secondary.main"
-            sx={{ fontSize: { xs: "0.875rem", sm: "1rem" } }}
-          >
+            sx={{
+              color: "secondary.main",
+              fontSize: { xs: "0.875rem", sm: "1rem" }
+            }}>
             Working in
           </Typography>
           <Typography
@@ -188,15 +201,17 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
         />
         <Stack
           direction={{ xs: "column", sm: "row" }}
-          justifyContent="space-between"
-          alignItems={{ xs: "flex-start", sm: "center" }}
-          gap={{ xs: 2, sm: 0 }}
-        >
+          sx={{
+            justifyContent: "space-between",
+            alignItems: { xs: "flex-start", sm: "center" },
+            gap: { xs: 2, sm: 0 }
+          }}>
           <Box>
             <Typography
-              color="secondary.main"
-              sx={{ fontSize: { xs: "0.875rem", sm: "1rem" } }}
-            >
+              sx={{
+                color: "secondary.main",
+                fontSize: { xs: "0.875rem", sm: "1rem" }
+              }}>
               Total Experience
             </Typography>
             <Typography

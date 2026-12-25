@@ -1,7 +1,7 @@
 "use client";
 import { CONTACT } from "@/contants/contact";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutlineOutlined";
 import {
   Accordion,
   AccordionDetails,
@@ -167,23 +167,26 @@ const ServiceFAQ = () => {
                   >
                     <Typography
                       variant="h6"
-                      fontWeight={600}
                       sx={{
+                        fontWeight: 600,
+
                         color:
                           expanded === `panel${faq.id}`
                             ? "primary.main"
                             : "text.primary",
+
                         display: "flex",
                         alignItems: "center",
-                        gap: 2,
-                      }}
-                    >
+                        gap: 2
+                      }}>
                       <HelpOutlineIcon fontSize="small" />
                       {faq.question}
                     </Typography>
                   </AccordionSummary>
                   <AccordionDetails sx={{ pt: 0, pb: 3 }}>
-                    <Typography variant="body1" color="text.secondary">
+                    <Typography variant="body1" sx={{
+                      color: "text.secondary"
+                    }}>
                       {faq.answer}
                     </Typography>
                   </AccordionDetails>
@@ -206,13 +209,19 @@ const ServiceFAQ = () => {
             >
               <Typography
                 variant="h5"
-                fontWeight={700}
-                mb={2}
-                color="primary.dark"
-              >
+                sx={{
+                  fontWeight: 700,
+                  mb: 2,
+                  color: "primary.dark"
+                }}>
                 Have More Questions?
               </Typography>
-              <Typography variant="body1" mb={4} color="text.secondary">
+              <Typography
+                variant="body1"
+                sx={{
+                  mb: 4,
+                  color: "text.secondary"
+                }}>
                 Our customer support team is ready to assist you with any
                 additional questions you may have about our services.
               </Typography>
@@ -236,12 +245,18 @@ const ServiceFAQ = () => {
 
               <Typography
                 variant="body2"
-                mt={3}
-                color="text.secondary"
-                textAlign="center"
-              >
+                sx={{
+                  mt: 3,
+                  color: "text.secondary",
+                  textAlign: "center"
+                }}>
                 Or call us at:{" "}
-                <Box component="span" fontWeight={700} color="primary.main">
+                <Box
+                  component="span"
+                  sx={{
+                    fontWeight: 700,
+                    color: "primary.main"
+                  }}>
                   {CONTACT.phone}
                 </Box>
               </Typography>

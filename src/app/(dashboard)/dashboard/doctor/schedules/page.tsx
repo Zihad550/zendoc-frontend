@@ -10,7 +10,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import { Box, Button, IconButton, Pagination } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import dayjs from "dayjs";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import DoctorScheduleModal from "./components/DoctorScheduleModal";
 
 const DoctorSchedulesPage = () => {
@@ -24,7 +24,6 @@ const DoctorSchedulesPage = () => {
   query["page"] = page;
   query["limit"] = limit;
 
-  const [allSchedule, setAllSchedule] = useState<any>([]);
   const { data, isLoading } = useGetAllDocSchedulesQuery({ ...query });
   const [deleteDocSchedule] = useDeleteDoctorScheduleMutation();
 
@@ -41,17 +40,18 @@ const DoctorSchedulesPage = () => {
     setPage(value);
   };
 
-  useEffect(() => {
-    const updateData = doctorSchedules?.map((item: DoctorSchedule) => {
-      return {
-        id: item?.scheduleId,
-        startDate: dateFormatter(item?.schedule?.startDateTime),
-        startTime: dayjs(item?.schedule?.startDateTime).format("hh:mm a"),
-        endTime: dayjs(item?.schedule?.endDateTime).format("hh:mm a"),
-      };
-    });
-    setAllSchedule(updateData);
-  }, [doctorSchedules]);
+  const allSchedule = useMemo(
+    () =>
+      doctorSchedules?.map((item: DoctorSchedule) => {
+        return {
+          id: item?.scheduleId,
+          startDate: dateFormatter(item?.schedule?.startDateTime),
+          startTime: dayjs(item?.schedule?.startDateTime).format("hh:mm a"),
+          endTime: dayjs(item?.schedule?.endDateTime).format("hh:mm a"),
+        };
+      }) ?? [],
+    [doctorSchedules],
+  );
 
   const columns: GridColDef[] = [
     {
@@ -94,7 +94,9 @@ const DoctorSchedulesPage = () => {
 
       <Box>
         {!isLoading ? (
-          <Box my={2}>
+          <Box sx={{
+            my: 2
+          }}>
             <DataGrid
               rows={allSchedule ?? []}
               columns={columns}

@@ -11,12 +11,14 @@ export default function TermsConditionsPage() {
     <Box>
       <TermsConditionsHero />
       <TermsConditionsContent />
-      
+
       {/* Footer notice */}
       <Box sx={{ bgcolor: 'background.paper', py: 4, borderTop: `1px solid ${theme.palette.divider}` }}>
         <Container maxWidth="lg">
           <Divider sx={{ mb: 3 }} />
-          <Typography variant="body2" color="text.secondary" align="center">
+          <Typography variant="body2" align="center" sx={{
+            color: "text.secondary"
+          }}>
             © {new Date().getFullYear()} ZenDoc Healthcare. All rights reserved. These Terms &amp; Conditions were last updated on June 15, 2025.
           </Typography>
         </Container>

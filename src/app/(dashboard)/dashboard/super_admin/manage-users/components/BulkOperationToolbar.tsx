@@ -407,19 +407,19 @@ const BulkOperationToolbar = ({
         <Stack
           direction={{ xs: "column", sm: "column", md: "row" }}
           spacing={{ xs: 2, sm: 2, md: 2 }}
-          alignItems={{ xs: "stretch", md: "center" }}
-          justifyContent="space-between"
-        >
+          sx={{
+            alignItems: { xs: "stretch", md: "center" },
+            justifyContent: "space-between"
+          }}>
           {/* Selection Info */}
           <Box
-            display="flex"
-            alignItems="center"
-            gap={1}
-            flexWrap="wrap"
             sx={{
-              justifyContent: { xs: "space-between", sm: "flex-start" },
-            }}
-          >
+              display: "flex",
+              alignItems: "center",
+              gap: 1,
+              flexWrap: "wrap",
+              justifyContent: { xs: "space-between", sm: "flex-start" }
+            }}>
             <Chip
               label={`${selectedUsers.length} users selected`}
               color="primary"
@@ -453,14 +453,17 @@ const BulkOperationToolbar = ({
           <Stack
             direction={{ xs: "column", sm: "column", md: "row" }}
             spacing={{ xs: 1, sm: 1, md: 1 }}
-            alignItems="stretch"
-            sx={{ width: { xs: "100%", md: "auto" } }}
-          >
+            sx={{
+              alignItems: "stretch",
+              width: { xs: "100%", md: "auto" }
+            }}>
             {/* Primary Actions Row */}
             <Stack
               direction={{ xs: "column", sm: "row" }}
               spacing={1}
-              alignItems="stretch"
+              sx={{
+                alignItems: "stretch"
+              }}
             >
               {/* Suspend Button */}
               {(() => {
@@ -554,15 +557,18 @@ const BulkOperationToolbar = ({
             <Stack
               direction={{ xs: "column", sm: "row" }}
               spacing={1}
-              alignItems="stretch"
+              sx={{
+                alignItems: "stretch"
+              }}
             >
               {/* Change Role Section */}
               <Stack
                 direction={{ xs: "column", sm: "row" }}
                 spacing={1}
-                alignItems="stretch"
-                sx={{ flex: 1 }}
-              >
+                sx={{
+                  alignItems: "stretch",
+                  flex: 1
+                }}>
                 <FormControl
                   size="small"
                   sx={{
@@ -597,9 +603,11 @@ const BulkOperationToolbar = ({
                       },
                     }}
                     MenuProps={{
-                      PaperProps: {
-                        sx: {
-                          maxHeight: { xs: 200, sm: 300 },
+                      slotProps: {
+                        paper: {
+                          sx: {
+                            maxHeight: { xs: 200, sm: 300 },
+                          },
                         },
                       },
                     }}
@@ -708,13 +716,16 @@ const BulkOperationToolbar = ({
 
         {/* Progress Indicator */}
         {(isLoading || isExporting) && (
-          <Box mt={2}>
+          <Box sx={{
+            mt: 2
+          }}>
             <Typography
               variant="body2"
-              color="text.secondary"
               gutterBottom
-              sx={{ fontSize: { xs: "0.875rem", sm: "1rem" } }}
-            >
+              sx={{
+                color: "text.secondary",
+                fontSize: { xs: "0.875rem", sm: "1rem" }
+              }}>
               {isExporting
                 ? "Preparing export..."
                 : "Processing bulk operation..."}
@@ -734,13 +745,12 @@ const BulkOperationToolbar = ({
             {(operationProgress > 0 || exportProgress > 0) && (
               <Typography
                 variant="caption"
-                color="text.secondary"
                 sx={{
+                  color: "text.secondary",
                   fontSize: { xs: "0.75rem", sm: "0.75rem" },
                   mt: 0.5,
-                  display: "block",
-                }}
-              >
+                  display: "block"
+                }}>
                 {Math.round(isExporting ? exportProgress : operationProgress)}%
                 complete
               </Typography>
@@ -764,7 +774,9 @@ const BulkOperationToolbar = ({
           {/* Show selected users preview */}
           {selectedUserObjects.length > 0 &&
             selectedUserObjects.length <= 10 && (
-              <Box mt={2}>
+              <Box sx={{
+                mt: 2
+              }}>
                 <Typography variant="subtitle2" gutterBottom>
                   Selected Users:
                 </Typography>
@@ -782,8 +794,12 @@ const BulkOperationToolbar = ({
             )}
 
           {selectedUserObjects.length > 10 && (
-            <Box mt={2}>
-              <Typography variant="body2" color="text.secondary">
+            <Box sx={{
+              mt: 2
+            }}>
+              <Typography variant="body2" sx={{
+                color: "text.secondary"
+              }}>
                 And {selectedUserObjects.length - 10} more users...
               </Typography>
             </Box>

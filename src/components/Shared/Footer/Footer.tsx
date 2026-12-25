@@ -107,7 +107,9 @@ const Footer = () => {
             <Grid size={{ xs: 12, md: 4 }}>
               <Stack spacing={3}>
                 {/* Logo */}
-                <Stack direction="row" alignItems="center" spacing={1}>
+                <Stack direction="row" spacing={1} sx={{
+                  alignItems: "center"
+                }}>
                   <LocalHospitalIcon
                     color="primary"
                     sx={{
@@ -120,22 +122,23 @@ const Footer = () => {
                     variant="h4"
                     component={Link}
                     href="/"
-                    fontWeight={700}
-                    color="primary.main"
                     sx={{
+                      fontWeight: 700,
+                      color: "primary.main",
                       textDecoration: 'none',
                       letterSpacing: '-0.5px',
                       display: 'flex',
                       alignItems: 'center',
                       fontSize: { xs: '1.75rem', md: '2rem' },
-                      textShadow: '0px 2px 4px rgba(21, 134, 253, 0.2)',
-                    }}
-                  >
+                      textShadow: '0px 2px 4px rgba(21, 134, 253, 0.2)'
+                    }}>
                     ZenDoc
                   </Typography>
                 </Stack>
 
-                <Typography variant="body1" color="text.secondary">
+                <Typography variant="body1" sx={{
+                  color: "text.secondary"
+                }}>
                   Providing quality healthcare services to help you live a
                   healthier, happier life. Our team of medical professionals is
                   dedicated to your wellbeing.
@@ -149,7 +152,9 @@ const Footer = () => {
                     </ListItemIcon>
                     <ListItemText
                       primary={CONTACT.phone}
-                      primaryTypographyProps={{ variant: 'body2' }}
+                      slotProps={{
+                        primary: { variant: 'body2' }
+                      }}
                     />
                   </ListItem>
                   <ListItem disableGutters sx={{ pb: 1 }}>
@@ -158,14 +163,12 @@ const Footer = () => {
                     </ListItemIcon>
                     <MuiLink
                       href={`mailto:${CONTACT.email}`}
-                      color="#fff"
                       // underline="none"
                       variant="body2"
                       sx={{
                         textDecoration: 'none',
-                        color: 'inherit',
-                      }}
-                    >
+                        color: 'inherit'
+                      }}>
                       {CONTACT.email}
                     </MuiLink>
                     {/* <ListItemText
@@ -181,7 +184,9 @@ const Footer = () => {
                     </ListItemIcon>
                     <ListItemText
                       primary="123 Healthcare Ave, Medical District, City, State 12345"
-                      primaryTypographyProps={{ variant: 'body2' }}
+                      slotProps={{
+                        primary: { variant: 'body2' }
+                      }}
                     />
                   </ListItem>
                 </List>
@@ -192,11 +197,12 @@ const Footer = () => {
             <Grid size={{ xs: 12, sm: 6, md: 2 }}>
               <Typography
                 variant="h6"
-                fontWeight="600"
-                mb={3}
                 sx={{
+                  fontWeight: "600",
+                  mb: 3,
                   position: 'relative',
                   display: 'inline-block',
+
                   '&::after': {
                     content: '""',
                     position: 'absolute',
@@ -206,9 +212,8 @@ const Footer = () => {
                     left: '0',
                     backgroundColor: 'primary.main',
                     borderRadius: '2px',
-                  },
-                }}
-              >
+                  }
+                }}>
                 Services
               </Typography>
               <List disablePadding sx={{ mt: 2 }}>
@@ -331,11 +336,12 @@ const Footer = () => {
             <Grid size={{ xs: 12, sm: 6, md: 2 }}>
               <Typography
                 variant="h6"
-                fontWeight="600"
-                mb={3}
                 sx={{
+                  fontWeight: "600",
+                  mb: 3,
                   position: 'relative',
                   display: 'inline-block',
+
                   '&::after': {
                     content: '""',
                     position: 'absolute',
@@ -345,9 +351,8 @@ const Footer = () => {
                     left: '0',
                     backgroundColor: 'primary.main',
                     borderRadius: '2px',
-                  },
-                }}
-              >
+                  }
+                }}>
                 Company
               </Typography>
               <List disablePadding sx={{ mt: 2 }}>
@@ -468,7 +473,12 @@ const Footer = () => {
 
             {/* Newsletter Subscription */}
             <Grid size={{ xs: 12, md: 4 }}>
-              <Typography variant="h6" fontWeight="600" mb={3}>
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWeight: "600",
+                  mb: 3
+                }}>
                 Stay Updated
               </Typography>
               <Paper
@@ -481,7 +491,9 @@ const Footer = () => {
                   borderColor: alpha(theme.palette.primary.main, 0.1),
                 }}
               >
-                <Typography variant="body2" mb={2}>
+                <Typography variant="body2" sx={{
+                  mb: 2
+                }}>
                   Subscribe to our newsletter for the latest health tips,
                   service updates, and special offers.
                 </Typography>
@@ -525,22 +537,26 @@ const Footer = () => {
                       opacity: 1,
                     },
                   }}
-                  InputProps={{
-                    endAdornment: (
-                      <InputAdornment position="end">
-                        <IconButton
-                          edge="end"
-                          color="primary"
-                          onClick={handleSubscribe}
-                          disabled={!email}
-                        >
-                          <SendIcon fontSize="small" />
-                        </IconButton>
-                      </InputAdornment>
-                    ),
+                  slotProps={{
+                    input: {
+                      endAdornment: (
+                        <InputAdornment position="end">
+                          <IconButton
+                            edge="end"
+                            color="primary"
+                            onClick={handleSubscribe}
+                            disabled={!email}
+                          >
+                            <SendIcon fontSize="small" />
+                          </IconButton>
+                        </InputAdornment>
+                      ),
+                    }
                   }}
                 />
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{
+                  color: "text.secondary"
+                }}>
                   By subscribing, you agree to our{' '}
                   <Link
                     href="/privacy-policy"
@@ -560,9 +576,13 @@ const Footer = () => {
           <Divider sx={{ my: 4, opacity: 0.2 }} />
 
           {/* Bottom Section */}
-          <Grid container spacing={2} alignItems="center">
+          <Grid container spacing={2} sx={{
+            alignItems: "center"
+          }}>
             <Grid size={{ xs: 12, md: 6 }}>
-              <Typography variant="caption" color="text.secondary">
+              <Typography variant="caption" sx={{
+                color: "text.secondary"
+              }}>
                 &copy; {new Date().getFullYear()} ZenDoc Healthcare. All Rights
                 Reserved.
               </Typography>
@@ -571,7 +591,9 @@ const Footer = () => {
               <Stack
                 direction={{ xs: 'column', sm: 'row' }}
                 spacing={{ xs: 1, sm: 2 }}
-                justifyContent={{ xs: 'flex-start', md: 'flex-end' }}
+                sx={{
+                  justifyContent: { xs: 'flex-start', md: 'flex-end' }
+                }}
               >
                 <Button
                   variant="text"

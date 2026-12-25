@@ -59,13 +59,20 @@ const SpecialtiesPage = () => {
 
   return (
     <Box>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}>
         <Button onClick={() => setIsModalOpen(true)}>Create Specialty</Button>
         <SpecialtyModal open={isModalOpen} setOpen={setIsModalOpen} />
         {/* <TextField size="small" placeholder="Search Specialist" /> */}
       </Stack>
       {!isLoading ? (
-        <Box my={2}>
+        <Box sx={{
+          my: 2
+        }}>
           <DataGrid rows={data.data} columns={columns} hideFooter={true} />
         </Box>
       ) : (

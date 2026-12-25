@@ -172,12 +172,10 @@ const ManageUsersPage = () => {
   const users = useMemo(() => usersResponse?.data || [], [usersResponse?.data]);
   const totalUsers = usersResponse?.meta?.total || 0;
 
-  // Update pagination total when data changes
-  useEffect(() => {
-    if (totalUsers !== pagination.total) {
-      setPagination((prev) => ({ ...prev, total: totalUsers }));
-    }
-  }, [totalUsers, pagination.total]);
+  const paginationWithTotal = useMemo(
+    () => ({ ...pagination, total: totalUsers }),
+    [pagination, totalUsers],
+  );
 
   // Update URL when state changes
   const updateURL = useCallback(
@@ -351,10 +349,10 @@ const ManageUsersPage = () => {
       const user = users.find((u) => u.id === userId);
       if (user) {
         // Auto-open user details if user ID is in URL
-        handleUserAction("view", userId);
+        toast.info("User details modal - Coming Soon");
       }
     }
-  }, [searchParams, users, handleUserAction]);
+  }, [searchParams, users]);
 
   // Handle selection change
   const handleSelectionChange = useCallback(
@@ -430,10 +428,11 @@ const ManageUsersPage = () => {
         </Typography>
         <Typography
           variant="body2"
-          color="text.secondary"
-          sx={{ display: { xs: "block", sm: "none" } }}
           aria-describedby="page-title"
-        >
+          sx={{
+            color: "text.secondary",
+            display: { xs: "block", sm: "none" }
+          }}>
           Comprehensive user management dashboard
         </Typography>
       </Box>
@@ -447,11 +446,12 @@ const ManageUsersPage = () => {
       {/* Top Action Bar - Responsive */}
       <Stack
         direction={{ xs: "column", sm: "row" }}
-        justifyContent="space-between"
-        alignItems={{ xs: "stretch", sm: "center" }}
         spacing={{ xs: 2, sm: 0 }}
-        sx={{ mb: 2 }}
-      >
+        sx={{
+          justifyContent: "space-between",
+          alignItems: { xs: "stretch", sm: "center" },
+          mb: 2
+        }}>
         <Button
           variant="contained"
           disabled
@@ -485,7 +485,9 @@ const ManageUsersPage = () => {
             borderColor: "grey.200",
           }}
         >
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             {users.length} user{users.length !== 1 ? "s" : ""} found
             {filters.searchTerm && ` matching "${filters.searchTerm}"`}
             {filters.roles.length > 0 &&
@@ -508,7 +510,9 @@ const ManageUsersPage = () => {
             borderColor: "primary.200",
           }}
         >
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             Bulk Operations Toolbar - Coming Soon ({selectedUsers.length} users
             selected)
           </Typography>
@@ -603,7 +607,7 @@ const ManageUsersPage = () => {
           onUserAction={handleUserAction}
           onRowClick={handleRowClick}
           loadingActions={loadingActions}
-          pagination={pagination}
+          pagination={paginationWithTotal}
           onPaginationChange={handlePaginationChange}
         />
       </Box>

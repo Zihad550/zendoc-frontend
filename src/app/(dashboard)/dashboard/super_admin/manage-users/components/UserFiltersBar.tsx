@@ -269,9 +269,10 @@ const UserFiltersBar = ({
           <Stack
             direction={{ xs: "column", sm: "row" }}
             spacing={2}
-            alignItems={{ xs: "stretch", sm: "center" }}
-            justifyContent="space-between"
-          >
+            sx={{
+              alignItems: { xs: "stretch", sm: "center" },
+              justifyContent: "space-between"
+            }}>
             <TextField
               size="small"
               placeholder="Search by name, email, or user ID..."
@@ -292,40 +293,42 @@ const UserFiltersBar = ({
                   },
                 },
               }}
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <SearchIcon
-                      color="action"
-                      sx={{ fontSize: { xs: 20, sm: 24 } }}
-                      aria-hidden="true"
-                    />
-                  </InputAdornment>
-                ),
-                endAdornment: searchInput && (
-                  <InputAdornment position="end">
-                    <IconButton
-                      size="small"
-                      onClick={() => {
-                        setSearchInput("");
-                        handleFiltersChange({ searchTerm: "" });
-                      }}
-                      edge="end"
-                      aria-label="Clear search"
-                      sx={{
-                        minWidth: { xs: 40, sm: 32 },
-                        minHeight: { xs: 40, sm: 32 },
-                        "&:focus": {
-                          outline: "2px solid",
-                          outlineColor: "primary.main",
-                          outlineOffset: "2px",
-                        },
-                      }}
-                    >
-                      <ClearIcon sx={{ fontSize: { xs: 20, sm: 18 } }} />
-                    </IconButton>
-                  </InputAdornment>
-                ),
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <SearchIcon
+                        color="action"
+                        sx={{ fontSize: { xs: 20, sm: 24 } }}
+                        aria-hidden="true"
+                      />
+                    </InputAdornment>
+                  ),
+                  endAdornment: searchInput && (
+                    <InputAdornment position="end">
+                      <IconButton
+                        size="small"
+                        onClick={() => {
+                          setSearchInput("");
+                          handleFiltersChange({ searchTerm: "" });
+                        }}
+                        edge="end"
+                        aria-label="Clear search"
+                        sx={{
+                          minWidth: { xs: 40, sm: 32 },
+                          minHeight: { xs: 40, sm: 32 },
+                          "&:focus": {
+                            outline: "2px solid",
+                            outlineColor: "primary.main",
+                            outlineOffset: "2px",
+                          },
+                        }}
+                      >
+                        <ClearIcon sx={{ fontSize: { xs: 20, sm: 18 } }} />
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }
               }}
             />
             {/* Screen reader help text */}
@@ -366,7 +369,9 @@ const UserFiltersBar = ({
           <Stack
             direction={{ xs: "column", sm: "column", lg: "row" }}
             spacing={{ xs: 2, sm: 2, lg: 2 }}
-            alignItems={{ xs: "stretch", lg: "flex-start" }}
+            sx={{
+              alignItems: { xs: "stretch", lg: "flex-start" }
+            }}
           >
             {/* First Row: Role and Status Filters */}
             <Stack
@@ -428,9 +433,11 @@ const UserFiltersBar = ({
                     </Box>
                   )}
                   MenuProps={{
-                    PaperProps: {
-                      sx: {
-                        maxHeight: { xs: 200, sm: 300 },
+                    slotProps: {
+                      paper: {
+                        sx: {
+                          maxHeight: { xs: 200, sm: 300 },
+                        },
                       },
                     },
                   }}
@@ -526,9 +533,11 @@ const UserFiltersBar = ({
                     </Box>
                   )}
                   MenuProps={{
-                    PaperProps: {
-                      sx: {
-                        maxHeight: { xs: 200, sm: 300 },
+                    slotProps: {
+                      paper: {
+                        sx: {
+                          maxHeight: { xs: 200, sm: 300 },
+                        },
                       },
                     },
                   }}
@@ -610,9 +619,11 @@ const UserFiltersBar = ({
                     </InputAdornment>
                   }
                   MenuProps={{
-                    PaperProps: {
-                      sx: {
-                        maxHeight: { xs: 200, sm: 300 },
+                    slotProps: {
+                      paper: {
+                        sx: {
+                          maxHeight: { xs: 200, sm: 300 },
+                        },
                       },
                     },
                   }}
@@ -661,22 +672,20 @@ const UserFiltersBar = ({
             <Stack
               direction={{ xs: "column", sm: "row" }}
               spacing={1}
-              alignItems={{ xs: "stretch", sm: "center" }}
               sx={{
+                alignItems: { xs: "stretch", sm: "center" },
                 width: { xs: "100%", lg: "auto" },
-                minWidth: { lg: 300 },
-              }}
-            >
+                minWidth: { lg: 300 }
+              }}>
               <Typography
                 variant="body2"
-                color="text.secondary"
                 sx={{
+                  color: "text.secondary",
                   whiteSpace: "nowrap",
                   fontSize: { xs: "0.875rem", sm: "0.875rem" },
                   mb: { xs: 1, sm: 0 },
-                  textAlign: { xs: "left", sm: "center" },
-                }}
-              >
+                  textAlign: { xs: "left", sm: "center" }
+                }}>
                 Registration:
               </Typography>
               <Stack
@@ -797,29 +806,28 @@ const UserFiltersBar = ({
             <Box>
               <Typography
                 variant="body2"
-                color="text.secondary"
                 sx={{
+                  color: "text.secondary",
                   mb: 1,
-                  fontSize: { xs: "0.875rem", sm: "0.875rem" },
-                }}
-              >
+                  fontSize: { xs: "0.875rem", sm: "0.875rem" }
+                }}>
                 Active Filters:
               </Typography>
               <Stack
                 direction="row"
                 spacing={1}
-                flexWrap="wrap"
                 useFlexGap
                 sx={{
+                  flexWrap: "wrap",
+
                   "& .MuiChip-root": {
                     fontSize: { xs: "0.75rem", sm: "0.8125rem" },
                     height: { xs: 24, sm: 28 },
                     "& .MuiChip-deleteIcon": {
                       fontSize: { xs: 16, sm: 18 },
                     },
-                  },
-                }}
-              >
+                  }
+                }}>
                 {filters.searchTerm && (
                   <Chip
                     label={`Search: "${filters.searchTerm}"`}

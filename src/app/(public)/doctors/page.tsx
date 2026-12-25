@@ -265,14 +265,18 @@ const Doctors = () => {
                               <Box>
                                 <Typography
                                   variant="h4"
-                                  fontWeight={700}
-                                  sx={{ mb: 0.5, color: "primary.main" }}
-                                >
+                                  sx={{
+                                    fontWeight: 700,
+                                    mb: 0.5,
+                                    color: "primary.main"
+                                  }}>
                                   {stat.value}
                                 </Typography>
                                 <Typography
                                   variant="body2"
-                                  color="text.secondary"
+                                  sx={{
+                                    color: "text.secondary"
+                                  }}
                                 >
                                   {stat.label}
                                 </Typography>

@@ -1,5 +1,5 @@
 import { Box, List, ListItem, ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
-import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
+import HelpOutlineIcon from '@mui/icons-material/HelpOutlineOutlined';
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import VideocamIcon from '@mui/icons-material/Videocam';
 import PaymentIcon from '@mui/icons-material/Payment';
@@ -80,9 +80,13 @@ export default function FaqCategories({
               </ListItemIcon>
               <ListItemText 
                 primary={category.label} 
-                primaryTypographyProps={{
-                  fontWeight: selectedCategory === category.id ? 600 : 400,
-                  color: selectedCategory === category.id ? 'primary.main' : 'text.primary',
+                slotProps={{
+                  primary: {
+                    sx: {
+                      fontWeight: selectedCategory === category.id ? 600 : 400,
+                      color: selectedCategory === category.id ? 'primary.main' : 'text.primary',
+                    },
+                  },
                 }}
               />
             </ListItemButton>

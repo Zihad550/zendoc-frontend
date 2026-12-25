@@ -122,7 +122,11 @@ export default function PricingPage() {
           delay={0.1}
         >
           <Container maxWidth="lg" sx={{ py: 8 }}>
-            <Box textAlign="center" mb={6}>
+            <Box
+              sx={{
+                textAlign: "center",
+                mb: 6
+              }}>
               <SectionTitle
                 title="Simple, Transparent Pricing"
                 subtitle="Choose the plan that works best for you and your family's healthcare needs"
@@ -227,7 +231,9 @@ export default function PricingPage() {
               </Box>
 
               <StaggeredAnimationWrapper>
-                <Grid container spacing={3} justifyContent="center">
+                <Grid container spacing={3} sx={{
+                  justifyContent: "center"
+                }}>
                   {plans.map((plan, index) => (
                     <Grid size={{ xs: 12, md: 4 }} key={index}>
                       <motion.div
@@ -471,7 +477,9 @@ export default function PricingPage() {
             />
 
             <Container maxWidth="md" sx={{ position: "relative", zIndex: 1 }}>
-              <Box textAlign="center">
+              <Box sx={{
+                textAlign: "center"
+              }}>
                 <SectionTitle
                   title="Ready to prioritize your health?"
                   subtitle="Join thousands of satisfied patients who trust us with their healthcare needs"

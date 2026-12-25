@@ -232,27 +232,30 @@ const HeroSection = () => {
             <Typography
               variant="h2"
               component="h1"
-              fontWeight={600}
               sx={{
+                fontWeight: 600,
+
                 fontSize: {
                   xs: "1.8rem",
                   sm: "2.2rem",
                   md: "2.8rem",
                   lg: "3.5rem",
                 },
+
                 lineHeight: { xs: 1.3, md: 1.2 },
                 mb: { xs: 0.5, md: 1 },
+
                 background: (theme) =>
                   theme.palette.mode === "dark"
                     ? `linear-gradient(135deg, ${
                         theme.palette.text.primary
                       } 0%, ${alpha(theme.palette.text.primary, 0.8)} 100%)`
                     : `linear-gradient(135deg, ${theme.palette.text.primary} 0%, ${theme.palette.primary.main} 100%)`,
+
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
-                textShadow: "0 2px 4px rgba(0,0,0,0.1)",
-              }}
-            >
+                textShadow: "0 2px 4px rgba(0,0,0,0.1)"
+              }}>
               Healthier Hearts
             </Typography>
           </motion.div>
@@ -261,19 +264,20 @@ const HeroSection = () => {
             <Typography
               variant="h2"
               component="h1"
-              fontWeight={600}
               sx={{
+                fontWeight: 600,
+
                 fontSize: {
                   xs: "1.8rem",
                   sm: "2.2rem",
                   md: "2.8rem",
                   lg: "3.5rem",
                 },
+
                 lineHeight: { xs: 1.3, md: 1.2 },
                 mb: { xs: 0.5, md: 1 },
-                color: (theme) => theme.palette.text.primary,
-              }}
-            >
+                color: (theme) => theme.palette.text.primary
+              }}>
               Come From
             </Typography>
           </motion.div>
@@ -282,22 +286,27 @@ const HeroSection = () => {
             <Typography
               variant="h2"
               component="h1"
-              fontWeight={600}
               sx={{
+                fontWeight: 600,
+
                 fontSize: {
                   xs: "1.8rem",
                   sm: "2.2rem",
                   md: "2.8rem",
                   lg: "3.5rem",
                 },
+
                 lineHeight: { xs: 1.3, md: 1.2 },
                 mb: { xs: 2, md: 4 },
                 position: "relative",
+
                 background: (theme) =>
                   `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.light} 100%)`,
+
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
                 textShadow: `0 2px 8px ${alpha("#1976d2", 0.3)}`,
+
                 "&::after": {
                   content: '""',
                   position: "absolute",
@@ -312,9 +321,8 @@ const HeroSection = () => {
                     } 0%, ${alpha(theme.palette.primary.main, 0.5)} 100%)`,
                   borderRadius: "2px",
                   opacity: 0.7,
-                },
-              }}
-            >
+                }
+              }}>
               Preventive Care
             </Typography>
           </motion.div>

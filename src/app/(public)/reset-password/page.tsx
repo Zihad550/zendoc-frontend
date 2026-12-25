@@ -64,7 +64,11 @@ const ResetPasswordForm = () => {
         mt: { xs: 2, md: 10 },
       }}
     >
-      <Stack alignItems="center" justifyContent="center">
+      <Stack
+        sx={{
+          alignItems: "center",
+          justifyContent: "center"
+        }}>
         <Box
           sx={{
             '& svg': {

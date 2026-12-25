@@ -3,3 +3,9 @@ onlyBuiltDependencies:
   - msw
   - sharp
   - unrs-resolver
+# pnpm 11 and later read allowBuilds instead of onlyBuiltDependencies
+allowBuilds:
+  esbuild: true
+  msw: true
+  sharp: true
+  unrs-resolver: true

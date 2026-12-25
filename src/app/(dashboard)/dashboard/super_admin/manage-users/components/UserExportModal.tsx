@@ -445,14 +445,18 @@ const UserExportModal = ({
       <Box sx={{ p: 3 }}>
         {/* Export Summary */}
         <Paper variant="outlined" sx={{ p: 2, mb: 3, bgcolor: 'grey.50' }}>
-          <Stack direction="row" spacing={2} alignItems="center">
+          <Stack direction="row" spacing={2} sx={{
+            alignItems: "center"
+          }}>
             <ExportIcon color="primary" />
             <Box>
               <Typography variant="h6">
                 Export {selectedUsers.length} User
                 {selectedUsers.length !== 1 ? 's' : ''}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{
+                color: "text.secondary"
+              }}>
                 {exportConfig.includeFilters && currentFilters
                   ? 'Current filters will be applied to the export'
                   : 'Exporting selected users only'}
@@ -519,7 +523,9 @@ const UserExportModal = ({
                     />
                   }
                   label={
-                    <Typography variant="subtitle2" fontWeight="bold">
+                    <Typography variant="subtitle2" sx={{
+                      fontWeight: "bold"
+                    }}>
                       {categoryLabels[category as keyof typeof categoryLabels]}
                     </Typography>
                   }
@@ -539,7 +545,12 @@ const UserExportModal = ({
                         />
                       }
                       label={
-                        <Box display="flex" alignItems="center" gap={1}>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: 1
+                          }}>
                           <span>{field.label}</span>
                           {field.sensitive && (
                             <Chip
@@ -626,7 +637,9 @@ const UserExportModal = ({
                           );
                           return (
                             <TableCell key={fieldKey}>
-                              <Typography variant="subtitle2" fontWeight="bold">
+                              <Typography variant="subtitle2" sx={{
+                                fontWeight: "bold"
+                              }}>
                                 {field?.label || fieldKey}
                               </Typography>
                             </TableCell>
@@ -657,8 +670,10 @@ const UserExportModal = ({
                           <TableCell colSpan={exportConfig.fields.length}>
                             <Typography
                               variant="body2"
-                              color="text.secondary"
                               align="center"
+                              sx={{
+                                color: "text.secondary"
+                              }}
                             >
                               ... and {selectedUserObjects.length - 5} more
                               users
@@ -676,7 +691,9 @@ const UserExportModal = ({
           {/* Export Progress */}
           {isExporting && (
             <Box>
-              <Typography variant="body2" color="text.secondary" gutterBottom>
+              <Typography variant="body2" gutterBottom sx={{
+                color: "text.secondary"
+              }}>
                 Preparing export... This may take a few moments for large
                 datasets.
               </Typography>
@@ -686,7 +703,9 @@ const UserExportModal = ({
                 sx={{ mb: 1 }}
               />
               {exportProgress > 0 && (
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{
+                  color: "text.secondary"
+                }}>
                   {Math.round(exportProgress)}% complete
                 </Typography>
               )}
@@ -718,9 +737,13 @@ const UserExportModal = ({
         <Stack
           direction="row"
           spacing={2}
-          justifyContent="space-between"
-          sx={{ mt: 4, pt: 2, borderTop: '1px solid', borderColor: 'divider' }}
-        >
+          sx={{
+            justifyContent: "space-between",
+            mt: 4,
+            pt: 2,
+            borderTop: '1px solid',
+            borderColor: 'divider'
+          }}>
           {/* History Button */}
           <Button
             variant="outlined"

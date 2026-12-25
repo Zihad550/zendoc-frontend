@@ -20,7 +20,9 @@ const NoDoctorsFound = () => {
             : "none",
       }}
     >
-      <Typography variant="h6" color="text.secondary">
+      <Typography variant="h6" sx={{
+        color: "text.secondary"
+      }}>
         No doctors found matching the selected specialty
       </Typography>
       <Typography variant="body1" sx={{ mt: 1, mb: 2 }}>

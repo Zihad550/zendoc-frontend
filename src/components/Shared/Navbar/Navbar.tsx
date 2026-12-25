@@ -25,6 +25,7 @@ import {
   ListItemText,
   Menu,
   MenuItem,
+  MenuList,
   Paper,
   Popper,
   Stack,
@@ -34,7 +35,7 @@ import {
 } from "@mui/material";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ZenDocLogo } from "../Logo";
 import ModeToggle from "./ModeToggle";
 
@@ -42,19 +43,20 @@ const Navbar = () => {
   const dispatch = useAppDispatch();
   const token = useAppSelector(selectToken);
   const router = useRouter();
-  const [userInfo, setUserInfo] = useState<IAuthUser | null>(null);
+  const userInfo = useMemo<IAuthUser | null>(() => {
+    if (!token) return null;
+    try {
+      return decodedToken(token) ?? null;
+    } catch {
+      return null;
+    }
+  }, [token]);
 
   useEffect(() => {
-    if (token) {
-      try {
-        const info = decodedToken(token);
-        if (!info) dispatch(logout());
-        else setUserInfo(info);
-      } catch {
-        dispatch(logout());
-      }
+    if (token && !userInfo) {
+      dispatch(logout());
     }
-  }, [token, dispatch]);
+  }, [token, userInfo, dispatch]);
 
   const pathname = usePathname();
   const theme = useTheme();
@@ -123,7 +125,6 @@ const Navbar = () => {
   const handleLogout = () => {
     console.log("logout");
     dispatch(logout());
-    setUserInfo(null);
     console.log("logged out");
     handleUserMenuClose();
     console.log("done logout");
@@ -144,17 +145,22 @@ const Navbar = () => {
         <Container maxWidth="lg">
           <Stack
             direction="row"
-            alignItems="center"
-            justifyContent="space-between"
-            sx={{ minHeight: 64 }}
-          >
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              minHeight: 64
+            }}>
             {/* Logo */}
-            <Stack direction="row" alignItems="center" spacing={1.5}>
+            <Stack direction="row" spacing={1.5} sx={{
+              alignItems: "center"
+            }}>
               <ZenDocLogo />
             </Stack>
             {/* Desktop Navigation */}
             {!isMobile && (
-              <Stack direction="row" alignItems="center" spacing={4}>
+              <Stack direction="row" spacing={4} sx={{
+                alignItems: "center"
+              }}>
                 {/* Direct Links */}
                 {navigationLinks.map((link) => (
                   <Typography
@@ -162,18 +168,22 @@ const Navbar = () => {
                     component={Link}
                     href={link.href}
                     variant="body1"
-                    fontWeight={500}
                     sx={{
+                      fontWeight: 500,
                       textDecoration: "none",
+
                       color: isActive(link.href)
                         ? "primary.main"
                         : "text.primary",
+
                       position: "relative",
                       py: 1,
                       transition: "color 0.2s ease",
+
                       "&:hover": {
                         color: "primary.main",
                       },
+
                       "&::after": {
                         content: '""',
                         position: "absolute",
@@ -184,11 +194,11 @@ const Navbar = () => {
                         bgcolor: "primary.main",
                         transition: "width 0.2s ease",
                       },
+
                       "&:hover::after": {
                         width: "100%",
-                      },
-                    }}
-                  >
+                      }
+                    }}>
                     {link.label}
                   </Typography>
                 ))}
@@ -197,22 +207,26 @@ const Navbar = () => {
                 <Box sx={{ position: "relative" }}>
                   <Stack
                     direction="row"
-                    alignItems="center"
                     spacing={0.5}
                     onClick={handleServicesOpen}
                     sx={{
+                      alignItems: "center",
                       cursor: "pointer",
                       py: 1,
+
                       color: isGroupActive(servicesLinks)
                         ? "primary.main"
                         : "text.primary",
+
                       transition: "color 0.2s ease",
+
                       "&:hover": {
                         color: "primary.main",
-                      },
-                    }}
-                  >
-                    <Typography variant="body1" fontWeight={500}>
+                      }
+                    }}>
+                    <Typography variant="body1" sx={{
+                      fontWeight: 500
+                    }}>
                       Services
                     </Typography>
                     <KeyboardArrowDownIcon
@@ -247,7 +261,7 @@ const Navbar = () => {
                           }}
                         >
                           <ClickAwayListener onClickAway={handleServicesClose}>
-                            <Box>
+                            <MenuList disablePadding>
                               {servicesLinks.map((item) => (
                                 <MenuItem
                                   key={item.label}
@@ -270,7 +284,7 @@ const Navbar = () => {
                                   {item.label}
                                 </MenuItem>
                               ))}
-                            </Box>
+                            </MenuList>
                           </ClickAwayListener>
                         </Paper>
                       </Fade>
@@ -282,22 +296,26 @@ const Navbar = () => {
                 <Box sx={{ position: "relative" }}>
                   <Stack
                     direction="row"
-                    alignItems="center"
                     spacing={0.5}
                     onClick={handleAboutOpen}
                     sx={{
+                      alignItems: "center",
                       cursor: "pointer",
                       py: 1,
+
                       color: isGroupActive(aboutLinks)
                         ? "primary.main"
                         : "text.primary",
+
                       transition: "color 0.2s ease",
+
                       "&:hover": {
                         color: "primary.main",
-                      },
-                    }}
-                  >
-                    <Typography variant="body1" fontWeight={500}>
+                      }
+                    }}>
+                    <Typography variant="body1" sx={{
+                      fontWeight: 500
+                    }}>
                       About
                     </Typography>
                     <KeyboardArrowDownIcon
@@ -332,7 +350,7 @@ const Navbar = () => {
                           }}
                         >
                           <ClickAwayListener onClickAway={handleAboutClose}>
-                            <Box>
+                            <MenuList disablePadding>
                               {aboutLinks.map((item) => (
                                 <MenuItem
                                   key={item.label}
@@ -355,7 +373,7 @@ const Navbar = () => {
                                   {item.label}
                                 </MenuItem>
                               ))}
-                            </Box>
+                            </MenuList>
                           </ClickAwayListener>
                         </Paper>
                       </Fade>
@@ -365,7 +383,9 @@ const Navbar = () => {
               </Stack>
             )}
             {/* User Actions */}
-            <Stack direction="row" alignItems="center" spacing={2}>
+            <Stack direction="row" spacing={2} sx={{
+              alignItems: "center"
+            }}>
               {!isMobile && <ModeToggle />}
               {userInfo?.email ? (
                 <Box>
@@ -436,20 +456,20 @@ const Navbar = () => {
                   component={Link}
                   href="/login"
                   variant="body1"
-                  fontWeight={600}
                   sx={{
+                    fontWeight: 600,
                     textDecoration: "none",
                     color: "text.primary",
                     px: 2,
                     py: 1,
                     borderRadius: 1,
                     transition: "all 0.2s ease",
+
                     "&:hover": {
                       color: "primary.main",
                       bgcolor: "action.hover",
-                    },
-                  }}
-                >
+                    }
+                  }}>
                   Login
                 </Typography>
               )}
@@ -498,7 +518,12 @@ const Navbar = () => {
             bgcolor: "background.paper",
           }}
         >
-          <Typography variant="h6" fontWeight={600} color="text.primary">
+          <Typography
+            variant="h6"
+            sx={{
+              fontWeight: 600,
+              color: "text.primary"
+            }}>
             Menu
           </Typography>
           <IconButton
@@ -517,15 +542,21 @@ const Navbar = () => {
         {/* User Info (Mobile) */}
         {userInfo?.email && (
           <Box sx={{ p: 2, borderBottom: "1px solid", borderColor: "divider" }}>
-            <Stack direction="row" alignItems="center" spacing={2}>
+            <Stack direction="row" spacing={2} sx={{
+              alignItems: "center"
+            }}>
               <Avatar sx={{ bgcolor: "primary.main" }}>
                 {userInfo.email.charAt(0).toUpperCase()}
               </Avatar>
               <Box>
-                <Typography variant="subtitle1" fontWeight={600}>
+                <Typography variant="subtitle1" sx={{
+                  fontWeight: 600
+                }}>
                   {userInfo.email.split("@")[0]}
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="caption" sx={{
+                  color: "text.secondary"
+                }}>
                   {userInfo.email}
                 </Typography>
               </Box>
@@ -537,10 +568,16 @@ const Navbar = () => {
         <Box sx={{ p: 2, borderBottom: "1px solid", borderColor: "divider" }}>
           <Stack
             direction="row"
-            alignItems="center"
-            justifyContent="space-between"
-          >
-            <Typography variant="body2" fontWeight={500} color="text.primary">
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between"
+            }}>
+            <Typography
+              variant="body2"
+              sx={{
+                fontWeight: 500,
+                color: "text.primary"
+              }}>
               Theme
             </Typography>
             <ModeToggle />
@@ -577,8 +614,12 @@ const Navbar = () => {
               >
                 <ListItemText
                   primary={link.label}
-                  primaryTypographyProps={{
-                    fontWeight: isActive(link.href) ? 600 : 400,
+                  slotProps={{
+                    primary: {
+                      sx: {
+                        fontWeight: isActive(link.href) ? 600 : 400,
+                      },
+                    },
                   }}
                 />
               </ListItemButton>
@@ -639,7 +680,9 @@ const Navbar = () => {
                 },
               }}
             >
-              <Typography variant="body1" fontWeight={600}>
+              <Typography variant="body1" sx={{
+                fontWeight: 600
+              }}>
                 Logout
               </Typography>
             </Box>
@@ -663,7 +706,9 @@ const Navbar = () => {
                   },
                 }}
               >
-                <Typography variant="body1" fontWeight={600}>
+                <Typography variant="body1" sx={{
+                  fontWeight: 600
+                }}>
                   Login
                 </Typography>
               </Box>
@@ -687,7 +732,9 @@ const Navbar = () => {
                   },
                 }}
               >
-                <Typography variant="body1" fontWeight={600}>
+                <Typography variant="body1" sx={{
+                  fontWeight: 600
+                }}>
                   Register
                 </Typography>
               </Box>

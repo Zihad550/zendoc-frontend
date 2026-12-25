@@ -194,9 +194,13 @@ const ProfilePage = () => {
                           </ListItemIcon>
                           <ListItemText
                             primary={tab.label}
-                            primaryTypographyProps={{
-                              fontSize: "0.95rem",
-                              fontWeight: value === index ? 600 : 500,
+                            slotProps={{
+                              primary: {
+                                sx: {
+                                  fontSize: "0.95rem",
+                                  fontWeight: value === index ? 600 : 500,
+                                },
+                              },
                             }}
                           />
                         </ListItemButton>

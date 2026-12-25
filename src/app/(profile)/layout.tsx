@@ -324,19 +324,21 @@ const ProfileLayout = ({ children }: ProfileLayoutProps) => {
         anchorEl={notificationAnchorEl}
         open={Boolean(notificationAnchorEl)}
         onClose={handleClose}
-        PaperProps={{
-          sx: {
-            width: 320,
-            maxHeight: 400,
-            bgcolor:
-              theme.palette.mode === "dark"
-                ? "rgba(30, 30, 30, 0.95)"
-                : "rgba(255, 255, 255, 0.95)",
-            backdropFilter: "blur(20px)",
-            border:
-              theme.palette.mode === "dark"
-                ? "1px solid rgba(255, 255, 255, 0.1)"
-                : "1px solid rgba(0, 0, 0, 0.1)",
+        slotProps={{
+          paper: {
+            sx: {
+              width: 320,
+              maxHeight: 400,
+              bgcolor:
+                theme.palette.mode === "dark"
+                  ? "rgba(30, 30, 30, 0.95)"
+                  : "rgba(255, 255, 255, 0.95)",
+              backdropFilter: "blur(20px)",
+              border:
+                theme.palette.mode === "dark"
+                  ? "1px solid rgba(255, 255, 255, 0.1)"
+                  : "1px solid rgba(0, 0, 0, 0.1)",
+            },
           },
         }}
       >
@@ -344,7 +346,9 @@ const ProfileLayout = ({ children }: ProfileLayoutProps) => {
           <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
             Notifications
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             You have {mockUser.notifications} new notifications
           </Typography>
         </Box>
@@ -374,18 +378,20 @@ const ProfileLayout = ({ children }: ProfileLayoutProps) => {
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}
         onClose={handleClose}
-        PaperProps={{
-          sx: {
-            width: 220,
-            bgcolor:
-              theme.palette.mode === "dark"
-                ? "rgba(30, 30, 30, 0.95)"
-                : "rgba(255, 255, 255, 0.95)",
-            backdropFilter: "blur(20px)",
-            border:
-              theme.palette.mode === "dark"
-                ? "1px solid rgba(255, 255, 255, 0.1)"
-                : "1px solid rgba(0, 0, 0, 0.1)",
+        slotProps={{
+          paper: {
+            sx: {
+              width: 220,
+              bgcolor:
+                theme.palette.mode === "dark"
+                  ? "rgba(30, 30, 30, 0.95)"
+                  : "rgba(255, 255, 255, 0.95)",
+              backdropFilter: "blur(20px)",
+              border:
+                theme.palette.mode === "dark"
+                  ? "1px solid rgba(255, 255, 255, 0.1)"
+                  : "1px solid rgba(0, 0, 0, 0.1)",
+            },
           },
         }}
       >
@@ -393,7 +399,9 @@ const ProfileLayout = ({ children }: ProfileLayoutProps) => {
           <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
             {mockUser.name}
           </Typography>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>
             {mockUser.email}
           </Typography>
         </Box>

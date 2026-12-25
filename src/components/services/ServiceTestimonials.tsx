@@ -247,10 +247,14 @@ const ServiceTestimonials = () => {
                     }}
                   />
                   <Box sx={{ ml: 2 }}>
-                    <Typography variant="h6" fontWeight={600}>
+                    <Typography variant="h6" sx={{
+                      fontWeight: 600
+                    }}>
                       {testimonial.name}
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       {testimonial.role}
                     </Typography>
                     <Box sx={{ display: 'flex', mt: 0.5 }}>

@@ -51,7 +51,11 @@ const PaymentStatusPage = ({ searchParams }: PageProps) => {
           mt: { xs: 5, md: 10 },
         }}
       >
-        <Stack justifyContent="center" alignItems="center">
+        <Stack
+          sx={{
+            justifyContent: "center",
+            alignItems: "center"
+          }}>
           {icon}
           <SectionTitle
             title={title}

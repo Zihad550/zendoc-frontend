@@ -64,7 +64,11 @@ const DoctorsProfilePage = ({ params }: PageProps) => {
   if (!doctor) {
     return (
       <Container>
-        <Box my={5} textAlign="center">
+        <Box
+          sx={{
+            my: 5,
+            textAlign: "center"
+          }}>
           <Typography>Doctor not found</Typography>
         </Box>
       </Container>
@@ -76,7 +80,9 @@ const DoctorsProfilePage = ({ params }: PageProps) => {
 
   return (
     <Container>
-      <Box my={5}>
+      <Box sx={{
+        my: 5
+      }}>
         <SectionTitle
           title="Doctor's Profile Details"
           subtitle="Compassionate and dedicated doctor committed to delivering high-quality care. Proficient in diagnosis, treatment, and advocating for comprehensive well-being. Prioritizing patient-centered approaches for optimal health outcomes."
@@ -110,7 +116,9 @@ const DoctorsProfilePage = ({ params }: PageProps) => {
                   : 'none',
             }}
           >
-            <Stack direction="row" gap={3}>
+            <Stack direction="row" sx={{
+              gap: 3
+            }}>
               <Box
                 sx={{
                   width: 281,
@@ -134,15 +142,25 @@ const DoctorsProfilePage = ({ params }: PageProps) => {
                   }}
                 />
               </Box>
-              <Stack flex={1}>
+              <Stack sx={{
+                flex: 1
+              }}>
                 <Box>
-                  <Typography variant="h6" fontWeight={600}>
+                  <Typography variant="h6" sx={{
+                    fontWeight: 600
+                  }}>
                     {doctor?.name}
                   </Typography>
                   <Typography sx={{ my: '2px', color: 'secondary.main' }}>
                     {doctor?.designation}
                   </Typography>
-                  <Stack direction="row" alignItems="center" gap={2} mt={1}>
+                  <Stack
+                    direction="row"
+                    sx={{
+                      alignItems: "center",
+                      gap: 2,
+                      mt: 1
+                    }}>
                     <Typography
                       noWrap
                       sx={{
@@ -173,14 +191,14 @@ const DoctorsProfilePage = ({ params }: PageProps) => {
                 <Box>
                   <Stack direction="row">
                     <Typography
-                      fontWeight={'bold'}
                       sx={{
+                        fontWeight: 'bold',
+
                         color:
                           theme.palette.mode === 'dark'
                             ? 'text.primary'
-                            : '#141414',
-                      }}
-                    >
+                            : '#141414'
+                      }}>
                       Consultation Fee
                     </Typography>
                     <Stack
@@ -199,12 +217,11 @@ const DoctorsProfilePage = ({ params }: PageProps) => {
             </Stack>
             <Stack
               direction={'row'}
-              gap={3}
-              justifyContent={'space-between'}
               sx={{
-                my: 4,
-              }}
-            >
+                gap: 3,
+                justifyContent: 'space-between',
+                my: 4
+              }}>
               <Box sx={InfoBoxStyles}>
                 <Typography variant="h6">Total Experience</Typography>
                 <Typography>{doctor?.experience}+ Years</Typography>

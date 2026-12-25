@@ -112,7 +112,9 @@ const LoginPage = () => {
               <Image src={assets.svgs.logo} width={50} height={50} alt="logo" />
             </Box>
             <Box>
-              <Typography variant="h6" fontWeight={600}>
+              <Typography variant="h6" sx={{
+                fontWeight: 600
+              }}>
                 Login ZenDoc
               </Typography>
             </Box>
@@ -144,7 +146,9 @@ const LoginPage = () => {
                 password: '',
               }}
             >
-              <Grid container spacing={2} my={1}>
+              <Grid container spacing={2} sx={{
+                my: 1
+              }}>
                 <Grid size={{ md: 6 }}>
                   <PHInput
                     name="email"
@@ -165,19 +169,20 @@ const LoginPage = () => {
 
               <Link href={'/forgot-password'}>
                 <Typography
-                  mb={1}
-                  textAlign="end"
                   component="p"
-                  fontWeight={300}
                   sx={{
+                    mb: 1,
+                    textAlign: "end",
+                    fontWeight: 300,
                     textDecoration: 'underline',
                     color: theme.palette.primary.main,
+
                     '&:hover': {
                       color: theme.palette.primary.dark,
                     },
-                    transition: 'color 0.2s ease-in-out',
-                  }}
-                >
+
+                    transition: 'color 0.2s ease-in-out'
+                  }}>
                   Forgot Password?
                 </Typography>
               </Link>
@@ -213,9 +218,10 @@ const LoginPage = () => {
               </Button>
               <Typography
                 component="p"
-                fontWeight={300}
-                sx={{ color: theme.palette.text.secondary }}
-              >
+                sx={{
+                  fontWeight: 300,
+                  color: theme.palette.text.secondary
+                }}>
                 Don&apos;t have an account?{' '}
                 <Link href="/register">
                   <Typography

@@ -2,7 +2,7 @@
 import SectionTitle from "@/components/Shared/SectionTitle";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import ArrowRightIcon from "@mui/icons-material/ArrowRight";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlineOutlined";
 import DateRangeIcon from "@mui/icons-material/DateRange";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import {
@@ -179,7 +179,12 @@ export default function PrivacyPolicyContent() {
                 boxShadow: "0 4px 20px rgba(0,0,0,0.05)",
               }}
             >
-              <Typography variant="h6" fontWeight="bold" mb={2}>
+              <Typography
+                variant="h6"
+                sx={{
+                  fontWeight: "bold",
+                  mb: 2
+                }}>
                 Quick Navigation
               </Typography>
 
@@ -189,7 +194,9 @@ export default function PrivacyPolicyContent() {
                 <AccessTimeIcon
                   sx={{ color: "text.secondary", mr: 1, fontSize: 20 }}
                 />
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   Last updated: June 15, 2025
                 </Typography>
               </Box>
@@ -236,9 +243,13 @@ export default function PrivacyPolicyContent() {
                     </ListItemIcon>
                     <ListItemText
                       primary={section.title}
-                      primaryTypographyProps={{
-                        fontSize: "0.9rem",
-                        fontWeight: activeSection === section.id ? 600 : 400,
+                      slotProps={{
+                        primary: {
+                          sx: {
+                            fontSize: "0.9rem",
+                            fontWeight: activeSection === section.id ? 600 : 400,
+                          },
+                        },
                       }}
                     />
                   </ListItemButton>
@@ -247,7 +258,12 @@ export default function PrivacyPolicyContent() {
 
               <Divider sx={{ my: 3 }} />
 
-              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mb: 2
+                }}>
                 Need assistance with privacy matters?
               </Typography>
 
@@ -304,7 +320,9 @@ export default function PrivacyPolicyContent() {
             >
               <Box sx={{ display: "flex", alignItems: "center" }}>
                 <DateRangeIcon sx={{ color: "text.secondary", mr: 1 }} />
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   <strong>Effective Date:</strong> July 1, 2025
                 </Typography>
               </Box>
@@ -441,13 +459,16 @@ export default function PrivacyPolicyContent() {
                         },
                       }}
                     >
-                      <Typography fontWeight={600}>{faq.question}</Typography>
+                      <Typography sx={{
+                        fontWeight: 600
+                      }}>{faq.question}</Typography>
                     </AccordionSummary>
                     <AccordionDetails sx={{ pt: 0, pb: 3 }}>
                       <Typography
-                        color="text.secondary"
-                        sx={{ lineHeight: 1.7 }}
-                      >
+                        sx={{
+                          color: "text.secondary",
+                          lineHeight: 1.7
+                        }}>
                         {faq.answer}
                       </Typography>
                     </AccordionDetails>
@@ -467,7 +488,12 @@ export default function PrivacyPolicyContent() {
                 mb: 4,
               }}
             >
-              <Typography variant="h5" fontWeight="bold" mb={3}>
+              <Typography
+                variant="h5"
+                sx={{
+                  fontWeight: "bold",
+                  mb: 3
+                }}>
                 Our Compliance Commitment
               </Typography>
 
@@ -507,12 +533,15 @@ export default function PrivacyPolicyContent() {
                       <Box>
                         <Typography
                           variant="subtitle1"
-                          fontWeight={600}
-                          mb={0.5}
-                        >
+                          sx={{
+                            fontWeight: 600,
+                            mb: 0.5
+                          }}>
                           {item.title}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{
+                          color: "text.secondary"
+                        }}>
                           {item.description}
                         </Typography>
                       </Box>
@@ -534,14 +563,22 @@ export default function PrivacyPolicyContent() {
                   mb: 2,
                 }}
               />
-              <Typography variant="h5" fontWeight="bold" mb={2}>
+              <Typography
+                variant="h5"
+                sx={{
+                  fontWeight: "bold",
+                  mb: 2
+                }}>
                 We{"'"}re Here to Help
               </Typography>
               <Typography
                 variant="body1"
-                color="text.secondary"
-                sx={{ maxWidth: 700, mx: "auto", mb: 3 }}
-              >
+                sx={{
+                  color: "text.secondary",
+                  maxWidth: 700,
+                  mx: "auto",
+                  mb: 3
+                }}>
                 If you have any questions or concerns about this Privacy Policy
                 or your personal information, please don{"'"}t hesitate to
                 contact our Privacy Officer.

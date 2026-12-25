@@ -231,18 +231,18 @@ const TeamSection = () => {
                     },
                   }}
                 >
-                  <Typography 
-                    variant="h6" 
-                    fontWeight={600} 
+                  <Typography
+                    variant="h6"
                     gutterBottom
                     sx={{
+                      fontWeight: 600,
                       position: 'relative',
                       zIndex: 1,
+
                       color: theme.palette.mode === 'dark' 
                         ? 'rgba(255, 255, 255, 0.95)' 
-                        : 'inherit',
-                    }}
-                  >
+                        : 'inherit'
+                    }}>
                     {member.name}
                   </Typography>
                   <Typography 

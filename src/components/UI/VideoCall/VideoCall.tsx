@@ -33,17 +33,16 @@ const VideoCall = ({ videoCallingId }: { videoCallingId: string }) => {
     </div>
   ) : (
     <Stack
+      direction="column"
       sx={{
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 2,
         width: "100%",
         maxWidth: 500,
         mx: "auto",
-        mt: { xs: 2, md: 10 },
-      }}
-      direction="column"
-      alignItems="center"
-      justifyContent="center"
-      gap={2}
-    >
+        mt: { xs: 2, md: 10 }
+      }}>
       <Button
         onClick={() => setStartVideoCall(true)}
         endIcon={<VideoCallIcon />}

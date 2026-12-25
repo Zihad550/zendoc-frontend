@@ -49,26 +49,26 @@ const SideBar = () => {
       <Box sx={{ position: "relative", zIndex: 1, p: 1 }}>
         <Stack
           direction="row"
-          alignItems="center"
-          justifyContent="center"
           spacing={2}
           component={Link}
           href="/"
           sx={{
+            alignItems: "center",
+            justifyContent: "center",
             textDecoration: "none",
             color: "inherit",
             p: 2,
             borderRadius: 2,
             transition: "all 0.2s ease",
+
             "&:hover": {
               bgcolor: alpha(
                 theme.palette.mode === "dark" ? "#ffffff" : "#1a202c",
                 0.1,
               ),
               cursor: "default",
-            },
-          }}
-        >
+            }
+          }}>
           <ZenDocLogo />
         </Stack>
       </Box>

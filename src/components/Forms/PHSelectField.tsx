@@ -54,8 +54,10 @@ const PHSelectField = ({
           helperText={
             isError ? (formState.errors[name]?.message as string) : helperText
           }
-          SelectProps={{
-            multiple: multiple,
+          slotProps={{
+            select: {
+              multiple: multiple,
+            }
           }}
         >
           {options

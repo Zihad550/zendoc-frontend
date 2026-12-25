@@ -348,7 +348,9 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({
                   </Alert>
                 )}
                 {isCheckingEmail && (
-                  <Typography variant="caption" color="text.secondary">
+                  <Typography variant="caption" sx={{
+                    color: "text.secondary"
+                  }}>
                     Checking email availability...
                   </Typography>
                 )}
@@ -489,7 +491,9 @@ const CreateUserModal: React.FC<CreateUserModalProps> = ({
               <Typography variant="h6" gutterBottom>
                 No additional information required
               </Typography>
-              <Typography color="text.secondary">
+              <Typography sx={{
+                color: "text.secondary"
+              }}>
                 {selectedRole === "patient" &&
                   "Patient accounts only require basic information."}
                 {selectedRole === "admin" &&

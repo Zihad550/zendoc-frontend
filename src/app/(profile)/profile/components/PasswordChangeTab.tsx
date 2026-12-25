@@ -431,12 +431,16 @@ const PasswordChangeTab = () => {
                   </ListItemIcon>
                   <ListItemText
                     primary={tip}
-                    primaryTypographyProps={{
-                      variant: "body2",
-                      color:
-                        theme.palette.mode === "dark"
-                          ? "rgba(255, 255, 255, 0.8)"
-                          : "text.secondary",
+                    slotProps={{
+                      primary: {
+                        variant: "body2",
+                        sx: {
+                          color:
+                            theme.palette.mode === "dark"
+                              ? "rgba(255, 255, 255, 0.8)"
+                              : "text.secondary",
+                        },
+                      }
                     }}
                   />
                 </ListItem>

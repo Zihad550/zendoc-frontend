@@ -138,7 +138,9 @@ const ExportHistoryModal = ({
               {exportHistory.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={7} align="center">
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       No export history found
                     </Typography>
                   </TableCell>
@@ -157,10 +159,14 @@ const ExportHistoryModal = ({
                       </Typography>
                     </TableCell>
                     <TableCell>
-                      <Typography variant="body2" fontWeight="medium">
+                      <Typography variant="body2" sx={{
+                        fontWeight: "medium"
+                      }}>
                         {entry.userName}
                       </Typography>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         {entry.userId}
                       </Typography>
                     </TableCell>
@@ -219,7 +225,9 @@ const ExportHistoryModal = ({
                           Download
                         </Button>
                       ) : (
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" sx={{
+                          color: "text.secondary"
+                        }}>
                           {entry.status === 'expired' ? 'Expired' : 'N/A'}
                         </Typography>
                       )}
@@ -248,7 +256,9 @@ const ExportHistoryModal = ({
                   </Typography>
                   <Stack direction="row" spacing={4}>
                     <Box>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         Export ID
                       </Typography>
                       <Typography variant="body2">
@@ -256,7 +266,9 @@ const ExportHistoryModal = ({
                       </Typography>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         Timestamp
                       </Typography>
                       <Typography variant="body2">
@@ -264,7 +276,9 @@ const ExportHistoryModal = ({
                       </Typography>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         Status
                       </Typography>
                       <Typography variant="body2">
@@ -289,7 +303,9 @@ const ExportHistoryModal = ({
                   </Typography>
                   <Stack direction="row" spacing={4}>
                     <Box>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         Format
                       </Typography>
                       <Typography variant="body2">
@@ -297,7 +313,9 @@ const ExportHistoryModal = ({
                       </Typography>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         Record Count
                       </Typography>
                       <Typography variant="body2">
@@ -305,7 +323,9 @@ const ExportHistoryModal = ({
                       </Typography>
                     </Box>
                     <Box>
-                      <Typography variant="caption" color="text.secondary">
+                      <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                      }}>
                         Sensitive Data
                       </Typography>
                       <Typography variant="body2">
@@ -341,7 +361,9 @@ const ExportHistoryModal = ({
                     <Stack spacing={1}>
                       {selectedEntry.ipAddress && (
                         <Box>
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" sx={{
+                            color: "text.secondary"
+                          }}>
                             IP Address
                           </Typography>
                           <Typography variant="body2">
@@ -351,7 +373,9 @@ const ExportHistoryModal = ({
                       )}
                       {selectedEntry.userAgent && (
                         <Box>
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" sx={{
+                            color: "text.secondary"
+                          }}>
                             User Agent
                           </Typography>
                           <Typography
@@ -374,7 +398,9 @@ const ExportHistoryModal = ({
                     </Typography>
                     <Stack spacing={1}>
                       <Box>
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" sx={{
+                          color: "text.secondary"
+                        }}>
                           Download Available
                         </Typography>
                         <Typography variant="body2">
@@ -385,7 +411,9 @@ const ExportHistoryModal = ({
                       </Box>
                       {selectedEntry.expiresAt && (
                         <Box>
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" sx={{
+                            color: "text.secondary"
+                          }}>
                             Expires At
                           </Typography>
                           <Typography variant="body2">
@@ -415,9 +443,13 @@ const ExportHistoryModal = ({
         <Stack
           direction="row"
           spacing={2}
-          justifyContent="flex-end"
-          sx={{ mt: 3, pt: 2, borderTop: '1px solid', borderColor: 'divider' }}
-        >
+          sx={{
+            justifyContent: "flex-end",
+            mt: 3,
+            pt: 2,
+            borderTop: '1px solid',
+            borderColor: 'divider'
+          }}>
           <Button variant="outlined" onClick={onClose}>
             Close
           </Button>

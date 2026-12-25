@@ -68,7 +68,9 @@ const UserAnalyticsCharts = ({
   if (isLoading) {
     return (
       <Box sx={{ mb: 3 }}>
-        <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
+        <Typography variant="h5" component="h2" gutterBottom sx={{
+          fontWeight: "bold"
+        }}>
           User Analytics
         </Typography>
 
@@ -106,7 +108,9 @@ const UserAnalyticsCharts = ({
 
   return (
     <Box sx={{ mb: 3 }}>
-      <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
+      <Typography variant="h5" component="h2" gutterBottom sx={{
+        fontWeight: "bold"
+      }}>
         User Analytics
       </Typography>
 
@@ -135,16 +139,18 @@ const UserAnalyticsCharts = ({
               >
                 <Typography
                   variant="body1"
-                  color="text.secondary"
-                  textAlign="center"
-                >
+                  sx={{
+                    color: "text.secondary",
+                    textAlign: "center"
+                  }}>
                   📈 Line Chart Placeholder
                 </Typography>
                 <Typography
                   variant="body2"
-                  color="text.secondary"
-                  textAlign="center"
-                >
+                  sx={{
+                    color: "text.secondary",
+                    textAlign: "center"
+                  }}>
                   This would show user registration trends over time using
                   mui-x-charts LineChart
                 </Typography>
@@ -164,9 +170,10 @@ const UserAnalyticsCharts = ({
                       />
                       <Typography
                         variant="caption"
-                        display="block"
-                        textAlign="center"
-                      >
+                        sx={{
+                          display: "block",
+                          textAlign: "center"
+                        }}>
                         {data.month}
                       </Typography>
                     </Box>
@@ -174,7 +181,12 @@ const UserAnalyticsCharts = ({
                 </Box>
               </Box>
 
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mt: 2
+                }}>
                 Shows monthly user registration trends with growth indicators
               </Typography>
             </CardContent>
@@ -229,7 +241,9 @@ const UserAnalyticsCharts = ({
                       justifyContent: "center",
                     }}
                   >
-                    <Typography variant="h6" fontWeight="bold">
+                    <Typography variant="h6" sx={{
+                      fontWeight: "bold"
+                    }}>
                       {stats?.totalUsers || 0}
                     </Typography>
                   </Box>
@@ -237,9 +251,10 @@ const UserAnalyticsCharts = ({
 
                 <Typography
                   variant="body2"
-                  color="text.secondary"
-                  textAlign="center"
-                >
+                  sx={{
+                    color: "text.secondary",
+                    textAlign: "center"
+                  }}>
                   🥧 Pie Chart Placeholder
                 </Typography>
               </Box>
@@ -272,7 +287,9 @@ const UserAnalyticsCharts = ({
                           {getRoleDisplayName(role)}
                         </Typography>
                       </Box>
-                      <Typography variant="body2" fontWeight="bold">
+                      <Typography variant="body2" sx={{
+                        fontWeight: "bold"
+                      }}>
                         {count}
                       </Typography>
                     </Box>
@@ -280,7 +297,12 @@ const UserAnalyticsCharts = ({
                 </Box>
               )}
 
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  mt: 2
+                }}>
                 Distribution of users across different roles
               </Typography>
             </CardContent>
@@ -299,31 +321,42 @@ const UserAnalyticsCharts = ({
 
                   <Grid container spacing={2}>
                     <Grid size={6}>
-                      <Box textAlign="center">
+                      <Box sx={{
+                        textAlign: "center"
+                      }}>
                         <Typography
                           variant="h4"
                           color="primary"
-                          fontWeight="bold"
+                          sx={{
+                            fontWeight: "bold"
+                          }}
                         >
                           {stats?.growthRate
                             ? `${stats.growthRate.toFixed(1)}%`
                             : "0%"}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{
+                          color: "text.secondary"
+                        }}>
                           Monthly Growth
                         </Typography>
                       </Box>
                     </Grid>
                     <Grid size={6}>
-                      <Box textAlign="center">
+                      <Box sx={{
+                        textAlign: "center"
+                      }}>
                         <Typography
                           variant="h4"
-                          color="success.main"
-                          fontWeight="bold"
-                        >
+                          sx={{
+                            color: "success.main",
+                            fontWeight: "bold"
+                          }}>
                           {stats?.newUsersThisMonth || 0}
                         </Typography>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography variant="body2" sx={{
+                          color: "text.secondary"
+                        }}>
                           New This Month
                         </Typography>
                       </Box>

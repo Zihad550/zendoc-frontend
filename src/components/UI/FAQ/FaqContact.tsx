@@ -47,10 +47,17 @@ export default function FaqContact() {
           {/* Contact Options */}
           <Grid size={{ xs: 12, md: 5 }}>
             <Box sx={{ mb: 4 }}>
-              <Typography variant="h6" fontWeight="600" gutterBottom>
+              <Typography variant="h6" gutterBottom sx={{
+                fontWeight: "600"
+              }}>
                 Our Support Channels
               </Typography>
-              <Typography variant="body1" color="text.secondary" paragraph>
+              <Typography
+                variant="body1"
+                sx={{
+                  color: "text.secondary",
+                  marginBottom: "16px"
+                }}>
                 Choose the most convenient way to reach our support team. We
                 {"'"}re here to help you 24/7.
               </Typography>
@@ -88,10 +95,14 @@ export default function FaqContact() {
                     <ChatIcon />
                   </Box>
                   <Box sx={{ flexGrow: 1 }}>
-                    <Typography variant="subtitle1" fontWeight="600">
+                    <Typography variant="subtitle1" sx={{
+                      fontWeight: "600"
+                    }}>
                       Live Chat
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       Chat with our support team in real-time
                     </Typography>
                   </Box>
@@ -131,10 +142,14 @@ export default function FaqContact() {
                     <PhoneIcon />
                   </Box>
                   <Box sx={{ flexGrow: 1 }}>
-                    <Typography variant="subtitle1" fontWeight="600">
+                    <Typography variant="subtitle1" sx={{
+                      fontWeight: "600"
+                    }}>
                       Phone Support
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       Call us at (800) 555-1234
                     </Typography>
                   </Box>
@@ -174,10 +189,14 @@ export default function FaqContact() {
                     <EmailIcon />
                   </Box>
                   <Box sx={{ flexGrow: 1 }}>
-                    <Typography variant="subtitle1" fontWeight="600">
+                    <Typography variant="subtitle1" sx={{
+                      fontWeight: "600"
+                    }}>
                       Email Us
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       support@zendoc.com
                     </Typography>
                   </Box>
@@ -199,10 +218,17 @@ export default function FaqContact() {
                 boxShadow: "0 10px 40px rgba(0,0,0,0.06)",
               }}
             >
-              <Typography variant="h6" fontWeight="600" gutterBottom>
+              <Typography variant="h6" gutterBottom sx={{
+                fontWeight: "600"
+              }}>
                 Send Us a Message
               </Typography>
-              <Typography variant="body2" color="text.secondary" paragraph>
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  marginBottom: "16px"
+                }}>
                 Fill out the form below and we{"'"}ll get back to you as soon as
                 possible.
               </Typography>
@@ -231,10 +257,12 @@ export default function FaqContact() {
                     fullWidth
                     select
                     defaultValue=""
-                    SelectProps={{
-                      native: true,
-                    }}
                     sx={{ mb: 2 }}
+                    slotProps={{
+                      select: {
+                        native: true,
+                      }
+                    }}
                   >
                     <option value="" disabled>
                       Select a topic

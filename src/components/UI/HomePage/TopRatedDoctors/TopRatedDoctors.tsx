@@ -249,9 +249,10 @@ const TopRatedDoctors = () => {
                             />
                             <Typography
                               variant="body2"
-                              fontWeight="bold"
-                              sx={{ ml: 0.5 }}
-                            >
+                              sx={{
+                                fontWeight: "bold",
+                                ml: 0.5
+                              }}>
                               {doctor.averageRating}
                             </Typography>
                           </Box>
@@ -284,10 +285,11 @@ const TopRatedDoctors = () => {
                           {/* Doctor qualifications */}
                           <Typography
                             variant="subtitle2"
-                            color="primary.main"
-                            fontWeight="600"
-                            sx={{ mb: 1.5 }}
-                          >
+                            sx={{
+                              color: "primary.main",
+                              fontWeight: "600",
+                              mb: 1.5
+                            }}>
                             {doctor.qualification}, {doctor.designation}
                           </Typography>
 
@@ -331,7 +333,9 @@ const TopRatedDoctors = () => {
                               />
                               <Typography
                                 variant="body2"
-                                color="text.secondary"
+                                sx={{
+                                  color: "text.secondary"
+                                }}
                               >
                                 {doctor.address}
                               </Typography>
@@ -347,7 +351,9 @@ const TopRatedDoctors = () => {
                               />
                               <Typography
                                 variant="body2"
-                                color="text.secondary"
+                                sx={{
+                                  color: "text.secondary"
+                                }}
                               >
                                 {doctor.experience} years experience
                               </Typography>

@@ -196,28 +196,48 @@ const BulkOperationResultsModal = ({
             <Typography variant="h6" gutterBottom>
               Operation Summary
             </Typography>
-            <Stack direction="row" spacing={4} alignItems="center">
-              <Box textAlign="center">
-                <Typography variant="h4" color="success.main">
+            <Stack direction="row" spacing={4} sx={{
+              alignItems: "center"
+            }}>
+              <Box sx={{
+                textAlign: "center"
+              }}>
+                <Typography variant="h4" sx={{
+                  color: "success.main"
+                }}>
                   {results.successful.length}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   Successful
                 </Typography>
               </Box>
-              <Box textAlign="center">
-                <Typography variant="h4" color="error.main">
+              <Box sx={{
+                textAlign: "center"
+              }}>
+                <Typography variant="h4" sx={{
+                  color: "error.main"
+                }}>
                   {results.failed.length}
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   Failed
                 </Typography>
               </Box>
-              <Box textAlign="center">
-                <Typography variant="h4" color="primary.main">
+              <Box sx={{
+                textAlign: "center"
+              }}>
+                <Typography variant="h4" sx={{
+                  color: "primary.main"
+                }}>
                   {Math.round(successRate)}%
                 </Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{
+                  color: "text.secondary"
+                }}>
                   Success Rate
                 </Typography>
               </Box>
@@ -294,7 +314,9 @@ const BulkOperationResultsModal = ({
               </Typography>
 
               {/* Grouped Error Summary */}
-              <Box mb={2}>
+              <Box sx={{
+                mb: 2
+              }}>
                 <Typography variant="subtitle2" gutterBottom>
                   Error Summary:
                 </Typography>
@@ -335,13 +357,17 @@ const BulkOperationResultsModal = ({
                             <Box>
                               <Typography
                                 variant="body2"
-                                color="text.secondary"
+                                sx={{
+                                  color: "text.secondary"
+                                }}
                               >
                                 {user
                                   ? `${user.email} - ${user.role}`
                                   : 'User not found'}
                               </Typography>
-                              <Typography variant="body2" color="error.main">
+                              <Typography variant="body2" sx={{
+                                color: "error.main"
+                              }}>
                                 Error: {failure.error}
                               </Typography>
                             </Box>
@@ -375,13 +401,19 @@ const BulkOperationResultsModal = ({
                         )} - ${entry.timestamp.toLocaleString()}`}
                         secondary={
                           <Box>
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" sx={{
+                              color: "text.secondary"
+                            }}>
                               Performed by: {entry.performedBy}
                             </Typography>
-                            <Typography variant="body2" color="success.main">
+                            <Typography variant="body2" sx={{
+                              color: "success.main"
+                            }}>
                               Success: {entry.successful.length} users
                             </Typography>
-                            <Typography variant="body2" color="error.main">
+                            <Typography variant="body2" sx={{
+                              color: "error.main"
+                            }}>
                               Failed: {entry.failed.length} users
                             </Typography>
                           </Box>
@@ -397,7 +429,9 @@ const BulkOperationResultsModal = ({
       </DialogContent>
 
       <DialogActions>
-        <Stack direction="row" spacing={1} alignItems="center">
+        <Stack direction="row" spacing={1} sx={{
+          alignItems: "center"
+        }}>
           {/* Download Report Button */}
           {onDownloadReport && (
             <Button

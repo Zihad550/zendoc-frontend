@@ -49,10 +49,11 @@ const StatCard = ({
       <Card sx={{ height: "100%" }}>
         <CardContent>
           <Box
-            display="flex"
-            alignItems="center"
-            justifyContent="space-between"
-          >
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between"
+            }}>
             <Box>
               <Skeleton variant="text" width={120} height={24} />
               <Skeleton variant="text" width={80} height={40} />
@@ -82,21 +83,40 @@ const StatCard = ({
       }}
     >
       <CardContent>
-        <Box display="flex" alignItems="center" justifyContent="space-between">
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between"
+          }}>
           <Box>
-            <Typography variant="h6" color="text.secondary" gutterBottom>
+            <Typography variant="h6" gutterBottom sx={{
+              color: "text.secondary"
+            }}>
               {title}
             </Typography>
-            <Typography variant="h4" component="div" fontWeight="bold">
+            <Typography variant="h4" component="div" sx={{
+              fontWeight: "bold"
+            }}>
               {value.toLocaleString()}
             </Typography>
             {growthRate !== undefined && (
-              <Box display="flex" alignItems="center" mt={1}>
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  mt: 1
+                }}>
                 <TrendIcon sx={{ color: trendColor, fontSize: 16, mr: 0.5 }} />
                 <Typography variant="body2" sx={{ color: trendColor }}>
                   {Math.abs(growthRate).toFixed(1)}%
                 </Typography>
-                <Typography variant="body2" color="text.secondary" ml={0.5}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "text.secondary",
+                    ml: 0.5
+                  }}>
                   vs last month
                 </Typography>
               </Box>
@@ -172,7 +192,9 @@ const UserStatsCards = ({ stats, isLoading }: UserStatsCardsProps) => {
 
   return (
     <Box sx={{ mb: 3 }}>
-      <Typography variant="h5" component="h2" gutterBottom fontWeight="bold">
+      <Typography variant="h5" component="h2" gutterBottom sx={{
+        fontWeight: "bold"
+      }}>
         User Statistics
       </Typography>
 

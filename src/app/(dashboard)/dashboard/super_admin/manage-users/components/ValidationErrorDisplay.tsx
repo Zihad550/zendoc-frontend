@@ -134,9 +134,11 @@ const ValidationErrorDisplay = ({
       {hasMoreErrors && (
         <Typography
           variant="caption"
-          color="text.secondary"
-          sx={{ mt: 1, display: 'block' }}
-        >
+          sx={{
+            color: "text.secondary",
+            mt: 1,
+            display: 'block'
+          }}>
           ... and {errors.length - maxErrors} more error
           {errors.length - maxErrors > 1 ? 's' : ''}
         </Typography>

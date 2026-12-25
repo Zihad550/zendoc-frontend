@@ -116,7 +116,9 @@ const RegisterPage = () => {
               <Image src={assets.svgs.logo} width={50} height={50} alt="logo" />
             </Box>
             <Box>
-              <Typography variant="h6" fontWeight={600}>
+              <Typography variant="h6" sx={{
+                fontWeight: 600
+              }}>
                 Patient Register
               </Typography>
             </Box>
@@ -128,7 +130,9 @@ const RegisterPage = () => {
               resolver={zodResolver(registerValidationSchema)}
               defaultValues={registerDefaultValues}
             >
-              <Grid container spacing={2} my={1}>
+              <Grid container spacing={2} sx={{
+                my: 1
+              }}>
                 <Grid size={{ md: 12 }}>
                   <PHInput label="Name" fullWidth={true} name="patient.name" />
                 </Grid>
@@ -195,9 +199,10 @@ const RegisterPage = () => {
               </Button>
               <Typography
                 component="p"
-                fontWeight={300}
-                sx={{ color: theme.palette.text.secondary }}
-              >
+                sx={{
+                  fontWeight: 300,
+                  color: theme.palette.text.secondary
+                }}>
                 Do you already have an account?{" "}
                 <Link href="/login">
                   <Typography

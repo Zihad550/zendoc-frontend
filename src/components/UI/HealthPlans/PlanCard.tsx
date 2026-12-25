@@ -118,7 +118,9 @@ export default function PlanCard({ plan }: PlanCardProps) {
           borderTopRightRadius: 6,
         }}
       >
-        <Typography variant="h5" fontWeight="bold" align="center">
+        <Typography variant="h5" align="center" sx={{
+          fontWeight: "bold"
+        }}>
           {plan.name}
         </Typography>
         <Typography variant="body2" align="center" sx={{ mt: 1, opacity: 0.9 }}>
@@ -135,15 +137,18 @@ export default function PlanCard({ plan }: PlanCardProps) {
               justifyContent: 'center',
             }}
           >
-            <Typography variant="h3" component="span" fontWeight="bold">
+            <Typography variant="h3" component="span" sx={{
+              fontWeight: "bold"
+            }}>
               ${plan.price}
             </Typography>
             <Typography
               variant="body1"
               component="span"
-              color="text.secondary"
-              ml={1}
-            >
+              sx={{
+                color: "text.secondary",
+                ml: 1
+              }}>
               {plan.period}
             </Typography>
           </Box>
@@ -169,9 +174,11 @@ export default function PlanCard({ plan }: PlanCardProps) {
               </ListItemIcon>
               <ListItemText
                 primary={benefit}
-                primaryTypographyProps={{
-                  variant: 'body2',
-                  color: 'text.primary',
+                slotProps={{
+                  primary: {
+                    variant: 'body2',
+                    sx: { color: 'text.primary' },
+                  }
                 }}
               />
             </ListItem>

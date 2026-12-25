@@ -47,6 +47,72 @@ interface PreferencesData {
   timeFormat: string;
 }
 
+const cardVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: {
+    opacity: 1,
+    y: 0,
+  },
+};
+
+const PreferenceCard = ({
+  title,
+  icon,
+  children,
+}: {
+  title: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}) => {
+  const theme = useTheme();
+  return (
+    <motion.div variants={cardVariants}>
+      <Card
+        sx={{
+          height: "100%",
+          background: `linear-gradient(135deg, ${alpha(theme.palette.primary.main, 0.02)} 0%, ${alpha(theme.palette.secondary.main, 0.02)} 100%)`,
+          backdropFilter: "blur(10px)",
+          border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
+          transition: "all 0.3s ease",
+          "&:hover": {
+            transform: "translateY(-2px)",
+            boxShadow: `0 8px 32px ${alpha(theme.palette.primary.main, 0.15)}`,
+          },
+        }}
+      >
+        <CardContent sx={{ p: 3 }}>
+          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            <Box
+              sx={{
+                mr: 2,
+                p: 1,
+                borderRadius: 2,
+                background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "white",
+              }}
+            >
+              {icon}
+            </Box>
+            <Typography
+              variant="h6"
+              sx={{
+                fontWeight: "600",
+                color: "text.primary",
+              }}
+            >
+              {title}
+            </Typography>
+          </Box>
+          {children}
+        </CardContent>
+      </Card>
+    </motion.div>
+  );
+};
+
 const PreferencesTab = () => {
   const theme = useTheme();
   const [preferences, setPreferences] = useState<PreferencesData>({
@@ -96,63 +162,6 @@ const PreferencesTab = () => {
     },
   };
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-    },
-  };
-
-  const PreferenceCard = ({
-    title,
-    icon,
-    children,
-  }: {
-    title: string;
-    icon: React.ReactNode;
-    children: React.ReactNode;
-  }) => (
-    <motion.div variants={cardVariants}>
-      <Card
-        sx={{
-          height: "100%",
-          background: `linear-gradient(135deg, ${alpha(theme.palette.primary.main, 0.02)} 0%, ${alpha(theme.palette.secondary.main, 0.02)} 100%)`,
-          backdropFilter: "blur(10px)",
-          border: `1px solid ${alpha(theme.palette.divider, 0.1)}`,
-          transition: "all 0.3s ease",
-          "&:hover": {
-            transform: "translateY(-2px)",
-            boxShadow: `0 8px 32px ${alpha(theme.palette.primary.main, 0.15)}`,
-          },
-        }}
-      >
-        <CardContent sx={{ p: 3 }}>
-          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
-            <Box
-              sx={{
-                mr: 2,
-                p: 1,
-                borderRadius: 2,
-                background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-              }}
-            >
-              {icon}
-            </Box>
-            <Typography variant="h6" fontWeight="600" color="text.primary">
-              {title}
-            </Typography>
-          </Box>
-          {children}
-        </CardContent>
-      </Card>
-    </motion.div>
-  );
-
   return (
     <Box sx={{ maxWidth: 1200, mx: "auto", p: 3 }}>
       <motion.div
@@ -163,18 +172,19 @@ const PreferencesTab = () => {
         <Box sx={{ mb: 4 }}>
           <Typography
             variant="h4"
-            fontWeight="700"
             sx={{
+              fontWeight: "700",
               background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.secondary.main} 100%)`,
               backgroundClip: "text",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
-              mb: 1,
-            }}
-          >
+              mb: 1
+            }}>
             Preferences
           </Typography>
-          <Typography variant="body1" color="text.secondary">
+          <Typography variant="body1" sx={{
+            color: "text.secondary"
+          }}>
             Customize your experience and notification settings
           </Typography>
         </Box>
@@ -274,14 +284,13 @@ const PreferencesTab = () => {
                 <Box>
                   <Typography
                     variant="subtitle2"
-                    fontWeight="600"
                     sx={{
+                      fontWeight: "600",
                       mb: 1,
                       display: "flex",
                       alignItems: "center",
-                      gap: 1,
-                    }}
-                  >
+                      gap: 1
+                    }}>
                     <EmailIcon fontSize="small" />
                     Email Notifications
                   </Typography>
@@ -304,14 +313,13 @@ const PreferencesTab = () => {
                 <Box>
                   <Typography
                     variant="subtitle2"
-                    fontWeight="600"
                     sx={{
+                      fontWeight: "600",
                       mb: 1,
                       display: "flex",
                       alignItems: "center",
-                      gap: 1,
-                    }}
-                  >
+                      gap: 1
+                    }}>
                     <SmsIcon fontSize="small" />
                     SMS Notifications
                   </Typography>
@@ -336,9 +344,10 @@ const PreferencesTab = () => {
                 <Box>
                   <Typography
                     variant="subtitle2"
-                    fontWeight="600"
-                    sx={{ mb: 1 }}
-                  >
+                    sx={{
+                      fontWeight: "600",
+                      mb: 1
+                    }}>
                     Appointment Reminders
                   </Typography>
                   <FormControlLabel
@@ -360,9 +369,10 @@ const PreferencesTab = () => {
                 <Box>
                   <Typography
                     variant="subtitle2"
-                    fontWeight="600"
-                    sx={{ mb: 1 }}
-                  >
+                    sx={{
+                      fontWeight: "600",
+                      mb: 1
+                    }}>
                     Marketing Communications
                   </Typography>
                   <FormControlLabel
@@ -392,14 +402,13 @@ const PreferencesTab = () => {
                   <Box>
                     <Typography
                       variant="subtitle2"
-                      fontWeight="600"
                       sx={{
+                        fontWeight: "600",
                         mb: 2,
                         display: "flex",
                         alignItems: "center",
-                        gap: 1,
-                      }}
-                    >
+                        gap: 1
+                      }}>
                       {preferences.darkMode ? (
                         <DarkModeIcon fontSize="small" />
                       ) : (
@@ -477,14 +486,13 @@ const PreferencesTab = () => {
                   <Box>
                     <Typography
                       variant="subtitle2"
-                      fontWeight="600"
                       sx={{
+                        fontWeight: "600",
                         mb: 2,
                         display: "flex",
                         alignItems: "center",
-                        gap: 1,
-                      }}
-                    >
+                        gap: 1
+                      }}>
                       <PaletteIcon fontSize="small" />
                       Accessibility
                     </Typography>

@@ -2,7 +2,7 @@
 import DeleteIcon from "@mui/icons-material/Delete";
 import { Box, Button, IconButton } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import ScheduleModal from "./components/ScheduleModal";
 
 import {
@@ -15,25 +15,25 @@ import dayjs from "dayjs";
 
 const SchedulesPage = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-  const [allSchedule, setAllSchedule] = useState<any>([]);
   const { data, isLoading } = useGetAllSchedulesQuery({});
   const [deleteSchedule] = useDeleteScheduleMutation();
 
   const schedules = data?.data;
 
-  useEffect(() => {
-    const updateData = schedules?.map((schedule: ISchedule, index: number) => {
-      return {
-        sl: index + 1,
-        id: schedule?.id,
-        startDate: dateFormatter(schedule.startDateTime),
-        endDate: dateFormatter(schedule.endDateTime),
-        startTime: dayjs(schedule?.startDateTime).format("hh:mm a"),
-        endTime: dayjs(schedule?.endDateTime).format("hh:mm a"),
-      };
-    });
-    setAllSchedule(updateData);
-  }, [schedules]);
+  const allSchedule = useMemo(
+    () =>
+      schedules?.map((schedule: ISchedule, index: number) => {
+        return {
+          sl: index + 1,
+          id: schedule?.id,
+          startDate: dateFormatter(schedule.startDateTime),
+          endDate: dateFormatter(schedule.endDateTime),
+          startTime: dayjs(schedule?.startDateTime).format("hh:mm a"),
+          endTime: dayjs(schedule?.endDateTime).format("hh:mm a"),
+        };
+      }) ?? [],
+    [schedules],
+  );
 
   const columns: GridColDef[] = [
     { field: "sl", headerName: "SL" },
@@ -63,7 +63,9 @@ const SchedulesPage = () => {
       <Button onClick={() => setIsModalOpen(true)}>Create Schedule</Button>
       <ScheduleModal open={isModalOpen} setOpen={setIsModalOpen} />
       {!isLoading ? (
-        <Box my={2}>
+        <Box sx={{
+          my: 2
+        }}>
           <DataGrid rows={allSchedule ?? []} columns={columns} />
         </Box>
       ) : (

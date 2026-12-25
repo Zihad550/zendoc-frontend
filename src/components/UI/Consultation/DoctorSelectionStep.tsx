@@ -94,14 +94,19 @@ export default function DoctorSelectionStep({
             <ListItemText
               primary={doctor.name}
               secondary={doctor.designation}
-              primaryTypographyProps={{
-                fontWeight: 600,
-                color: 'text.primary',
-              }}
-              secondaryTypographyProps={{
-                color: 'text.secondary',
-              }}
-            />
+              slotProps={{
+                primary: {
+                  sx: {
+                    fontWeight: 600,
+                    color: 'text.primary',
+                  },
+                },
+                secondary: {
+                  sx: {
+                    color: 'text.secondary',
+                  },
+                },
+              }} />
           </ListItemButton>
         ))}
       </List>

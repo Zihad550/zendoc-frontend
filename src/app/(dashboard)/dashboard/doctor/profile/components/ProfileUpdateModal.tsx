@@ -1,6 +1,4 @@
-/* eslint-disable react-hooks/exhaustive-deps */
-
-import React, { useEffect, useState } from "react";
+import React, { useMemo, useState } from "react";
 
 import PHFullScreenModal from "@/components/Shared/PHModal/PHFullScreenModal";
 
@@ -49,19 +47,22 @@ const ProfileUpdateModal = ({ open, setOpen, id }: TProps) => {
 
   const allSpecialties = specialtiesData?.data;
   const doctorData = data?.data;
-  const [selectedSpecialtiesIds, setSelectedSpecialtiesIds] = useState([]);
+  const [editedSpecialtiesIds, setEditedSpecialtiesIds] = useState<
+    string[] | null
+  >(null);
+
+  const selectedSpecialtiesIds = useMemo(
+    () =>
+      editedSpecialtiesIds ??
+      (isSuccess
+        ? (doctorData?.doctorSpecialties?.map(
+            (sp: { specialtiesId: string }) => sp.specialtiesId,
+          ) ?? [])
+        : []),
+    [editedSpecialtiesIds, isSuccess, doctorData],
+  );
 
   const [updateDoctor, { isLoading: updating }] = useUpdateDoctorMutation();
-
-  useEffect(() => {
-    if (!isSuccess) return;
-
-    setSelectedSpecialtiesIds(
-      doctorData?.doctorSpecialties.map((sp: any) => {
-        return sp.specialtiesId;
-      }),
-    );
-  }, [isSuccess]);
 
   const submitHandler = async (values: FieldValues) => {
     const specialties = selectedSpecialtiesIds.map((specialtiesId: string) => ({
@@ -200,7 +201,7 @@ const ProfileUpdateModal = ({ open, setOpen, id }: TProps) => {
             <MultipleSelectChip
               allSpecialties={allSpecialties}
               selectedIds={selectedSpecialtiesIds}
-              setSelectedIds={setSelectedSpecialtiesIds}
+              setSelectedIds={setEditedSpecialtiesIds}
             />
           </Grid>
         </Grid>

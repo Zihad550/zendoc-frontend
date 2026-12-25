@@ -4,10 +4,9 @@ import {
   IconButton,
   Stack,
   useTheme,
-  type StackProps,
 } from "@mui/material";
 
-const SocialMediaLinks = ({ mt }: { mt?: StackProps["mt"] }) => {
+const SocialMediaLinks = ({ mt }: { mt?: number | string }) => {
   const theme = useTheme();
   const items = [
     {
@@ -22,7 +21,9 @@ const SocialMediaLinks = ({ mt }: { mt?: StackProps["mt"] }) => {
     },
   ];
   return (
-    <Stack direction="row" spacing={1} mt={mt}>
+    <Stack direction="row" spacing={1} sx={{
+      mt: mt
+    }}>
       {items.map((item) => (
         <IconButton
           key={item.label}

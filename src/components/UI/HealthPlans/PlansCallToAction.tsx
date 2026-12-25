@@ -47,7 +47,9 @@ export default function PlansCallToAction() {
       />
 
       <Container maxWidth="md" sx={{ position: "relative", zIndex: 1 }}>
-        <Box textAlign="center">
+        <Box sx={{
+          textAlign: "center"
+        }}>
           <SectionTitle
             title="Ready to Secure Your Health?"
             subtitle="Enroll in one of our health plans today and start enjoying comprehensive healthcare coverage for you and your loved ones."

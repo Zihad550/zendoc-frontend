@@ -409,15 +409,15 @@ const HeroSection = ({
                         </Box>
                         <Typography
                           variant="h6"
-                          fontWeight="bold"
-                          mb={1}
                           sx={{
+                            fontWeight: "bold",
+                            mb: 1,
+
                             textShadow: (theme) =>
                               theme.palette.mode === "dark"
                                 ? "0 2px 4px rgba(0,0,0,0.3)"
-                                : "none",
-                          }}
-                        >
+                                : "none"
+                          }}>
                           {feature.title}
                         </Typography>
                         <Typography

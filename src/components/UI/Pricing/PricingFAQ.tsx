@@ -54,7 +54,9 @@ export default function PricingFAQ() {
             </Typography>
           </AccordionSummary>
           <AccordionDetails>
-            <Typography variant="body1" color="text.secondary">
+            <Typography variant="body1" sx={{
+              color: "text.secondary"
+            }}>
               {faq.answer}
             </Typography>
           </AccordionDetails>

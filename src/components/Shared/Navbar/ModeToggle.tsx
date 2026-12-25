@@ -17,7 +17,7 @@ import {
   useTheme,
 } from "@mui/material";
 import { useColorScheme } from "@mui/material/styles";
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 type ThemeMode = "system" | "light" | "dark";
 
@@ -32,8 +32,8 @@ interface ThemeOption {
 const ModeToggle = () => {
   const theme = useTheme();
   const { mode, setMode } = useColorScheme();
-  const [open, setOpen] = useState(false);
-  const anchorRef = useRef<HTMLButtonElement>(null);
+  const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null);
+  const open = Boolean(anchorEl);
 
   if (!mode) {
     return null;
@@ -66,24 +66,23 @@ const ModeToggle = () => {
   const currentOption =
     themeOptions.find((option) => option.mode === mode) || themeOptions[0];
 
-  const handleToggle = () => {
-    setOpen(!open);
+  const handleToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl((prev) => (prev ? null : event.currentTarget));
   };
 
   const handleClose = () => {
-    setOpen(false);
+    setAnchorEl(null);
   };
 
   const handleModeChange = (newMode: ThemeMode) => {
     setMode(newMode);
-    setOpen(false);
+    setAnchorEl(null);
   };
 
   return (
     <>
       <Tooltip title="Change theme" placement="bottom">
         <Box
-          ref={anchorRef}
           component="button"
           onClick={handleToggle}
           sx={{
@@ -146,14 +145,13 @@ const ModeToggle = () => {
           {/* Theme label */}
           <Typography
             variant="body2"
-            fontWeight={600}
             sx={{
+              fontWeight: 600,
               color: "text.primary",
               letterSpacing: "0.5px",
               textTransform: "uppercase",
-              fontSize: "0.75rem",
-            }}
-          >
+              fontSize: "0.75rem"
+            }}>
             {currentOption.label}
           </Typography>
 
@@ -172,7 +170,7 @@ const ModeToggle = () => {
       {/* Dropdown Menu */}
       <Popper
         open={open}
-        anchorEl={anchorRef.current}
+        anchorEl={anchorEl}
         placement="bottom-end"
         transition
         sx={{ zIndex: 1300 }}
@@ -247,12 +245,11 @@ const ModeToggle = () => {
                         <Stack spacing={0.25} sx={{ flex: 1 }}>
                           <Typography
                             variant="body2"
-                            fontWeight={isActive ? 600 : 500}
                             sx={{
+                              fontWeight: isActive ? 600 : 500,
                               color: isActive ? option.color : "text.primary",
-                              transition: "color 0.2s ease",
-                            }}
-                          >
+                              transition: "color 0.2s ease"
+                            }}>
                             {option.label}
                           </Typography>
                           <Typography

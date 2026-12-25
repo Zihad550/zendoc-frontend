@@ -57,7 +57,7 @@ import TimelineOppositeContent from "@mui/lab/TimelineOppositeContent";
 import TimelineSeparator from "@mui/lab/TimelineSeparator";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FieldValues } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -206,14 +206,7 @@ const UserDetailsModal = ({
   const [mode, setMode] = useState<"view" | "edit">(initialMode);
   const [updateUser, { isLoading: isUpdating }] = useUpdateUserMutation();
 
-  // Mock data fetching - In real implementation, this would be an API call
-  useEffect(() => {
-    if (open && userId) {
-      fetchUserDetails(userId);
-    }
-  }, [open, userId]);
-
-  const fetchUserDetails = async (id: string) => {
+  const fetchUserDetails = useCallback(async (id: string) => {
     setLoading(true);
     setError(null);
 
@@ -296,7 +289,21 @@ const UserDetailsModal = ({
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  // Mock data fetching - In real implementation, this would be an API call
+  useEffect(() => {
+    if (!open || !userId) return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (active) {
+        fetchUserDetails(userId);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [open, userId, fetchUserDetails]);
 
   const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
     setTabValue(newValue);
@@ -698,7 +705,9 @@ const UserDetailsModal = ({
 
           {/* Action Buttons */}
           <Grid size={12}>
-            <Stack direction="row" spacing={2} justifyContent="flex-end">
+            <Stack direction="row" spacing={2} sx={{
+              justifyContent: "flex-end"
+            }}>
               <Button
                 variant="outlined"
                 startIcon={<CancelIcon />}
@@ -752,7 +761,13 @@ const UserDetailsModal = ({
               <Typography variant="h5" gutterBottom>
                 {displayName}
               </Typography>
-              <Stack direction="row" spacing={1} justifyContent="center" mb={2}>
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{
+                  justifyContent: "center",
+                  mb: 2
+                }}>
                 <Chip
                   label={basicInfo.role.replace("_", " ").toUpperCase()}
                   size="small"
@@ -763,7 +778,9 @@ const UserDetailsModal = ({
                   type={getStatusChipType(basicInfo.status)}
                 />
               </Stack>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{
+                color: "text.secondary"
+              }}>
                 Profile Completeness: {basicInfo.profileCompleteness}%
               </Typography>
               <Box sx={{ width: "100%", mt: 1 }}>
@@ -921,10 +938,11 @@ const UserDetailsModal = ({
                 {auditLog.slice(0, 10).map((entry, index) => (
                   <TimelineItem key={entry.id}>
                     <TimelineOppositeContent
-                      sx={{ m: "auto 0" }}
                       variant="body2"
-                      color="text.secondary"
-                    >
+                      sx={{
+                        color: "text.secondary",
+                        m: "auto 0"
+                      }}>
                       {dayjs(entry.timestamp).format("MMM DD, HH:mm")}
                     </TimelineOppositeContent>
                     <TimelineSeparator>
@@ -935,11 +953,15 @@ const UserDetailsModal = ({
                       <Typography variant="h6" component="span">
                         {entry.action}
                       </Typography>
-                      <Typography variant="body2" color="text.secondary">
+                      <Typography variant="body2" sx={{
+                        color: "text.secondary"
+                      }}>
                         {entry.details}
                       </Typography>
                       {entry.ipAddress && (
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography variant="caption" sx={{
+                          color: "text.secondary"
+                        }}>
                           IP: {entry.ipAddress}
                         </Typography>
                       )}

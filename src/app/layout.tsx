@@ -1,5 +1,5 @@
 import Providers from "@/lib/Providers/Providers";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import "./globals.css";

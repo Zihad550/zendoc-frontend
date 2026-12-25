@@ -3,6 +3,7 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import { DesktopDatePicker } from '@mui/x-date-pickers/DesktopDatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import dayjs from 'dayjs';
+import { useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 interface IDatePicker {
@@ -35,11 +36,12 @@ const PHDatePicker = ({
   readOnly,
 }: IDatePicker) => {
   const { control } = useFormContext();
+  const [defaultDate] = useState(() => dayjs(new Date().toDateString()));
   return (
     <Controller
       name={name}
       control={control}
-      defaultValue={dayjs(new Date().toDateString())}
+      defaultValue={defaultDate}
       render={({ field: { onChange, value, ...field } }) => {
         return (
           <LocalizationProvider dateAdapter={AdapterDayjs}>
@@ -54,7 +56,7 @@ const PHDatePicker = ({
               maxDate={maxDate ? dayjs(maxDate) : undefined}
               {...field}
               onChange={(date) => onChange(date)}
-              value={value || Date.now()}
+              value={value || defaultDate}
               slotProps={{
                 textField: {
                   required: required,

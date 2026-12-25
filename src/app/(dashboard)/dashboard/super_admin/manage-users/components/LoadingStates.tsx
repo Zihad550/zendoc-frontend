@@ -29,7 +29,9 @@ export const UserStatsCardsSkeleton = () => {
               <Stack spacing={1}>
                 <Skeleton variant="text" width="60%" height={20} />
                 <Skeleton variant="text" width="40%" height={32} />
-                <Stack direction="row" alignItems="center" spacing={1}>
+                <Stack direction="row" spacing={1} sx={{
+                  alignItems: "center"
+                }}>
                   <Skeleton variant="circular" width={16} height={16} />
                   <Skeleton variant="text" width="30%" height={16} />
                 </Stack>
@@ -70,7 +72,9 @@ export const UserDataGridSkeleton = ({ rows = 10 }: { rows?: number }) => {
                 <Skeleton variant="rectangular" width={20} height={20} />
               </TableCell>
               <TableCell>
-                <Stack direction="row" alignItems="center" spacing={2}>
+                <Stack direction="row" spacing={2} sx={{
+                  alignItems: "center"
+                }}>
                   <Skeleton variant="circular" width={32} height={32} />
                   <Skeleton variant="text" width="120px" height={20} />
                 </Stack>
@@ -119,7 +123,9 @@ export const UserFiltersBarSkeleton = () => {
   return (
     <Card elevation={1} sx={{ mb: 3 }}>
       <CardContent>
-        <Grid container spacing={2} alignItems="center">
+        <Grid container spacing={2} sx={{
+          alignItems: "center"
+        }}>
           <Grid size={{ xs: 12, md: 4 }}>
             <Skeleton
               variant="rectangular"
@@ -179,7 +185,13 @@ export const UserDetailsModalSkeleton = () => {
       <Stack spacing={3}>
         {/* Header */}
         <Box>
-          <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{
+              alignItems: "center",
+              mb: 2
+            }}>
             <Skeleton variant="circular" width={64} height={64} />
             <Box>
               <Skeleton variant="text" width="200px" height={28} />
@@ -316,7 +328,9 @@ export const BulkOperationToolbarSkeleton = () => {
         mb: 2,
       }}
     >
-      <Stack direction="row" alignItems="center" spacing={2}>
+      <Stack direction="row" spacing={2} sx={{
+        alignItems: "center"
+      }}>
         <Skeleton variant="text" width="120px" height={20} />
         <Skeleton
           variant="rectangular"
@@ -391,7 +405,9 @@ export const LoadingOverlay = ({
             }}
           >
             <Skeleton variant="circular" width={40} height={40} />
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
               {message}
             </Typography>
           </Box>
@@ -474,7 +490,9 @@ export const BulkOperationProgress = ({
             />
           </Box>
           <Box sx={{ minWidth: 35 }}>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
               {percentage}%
             </Typography>
           </Box>
@@ -482,12 +500,19 @@ export const BulkOperationProgress = ({
         <Typography
           id="bulk-operation-description"
           variant="body2"
-          color="text.secondary"
+          sx={{
+            color: "text.secondary"
+          }}
         >
           Processing {progress} of {total} items
         </Typography>
         {currentItem && (
-          <Typography variant="caption" color="text.secondary" sx={{ mt: 1 }}>
+          <Typography
+            variant="caption"
+            sx={{
+              color: "text.secondary",
+              mt: 1
+            }}>
             Current: {currentItem}
           </Typography>
         )}
@@ -588,12 +613,16 @@ export const ExportProgress = ({
             />
           </Box>
           <Box sx={{ minWidth: 35 }}>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{
+              color: "text.secondary"
+            }}>
               {Math.round(progress)}%
             </Typography>
           </Box>
         </Box>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant="body2" sx={{
+          color: "text.secondary"
+        }}>
           {getStageMessage()}
         </Typography>
       </Box>

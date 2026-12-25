@@ -41,13 +41,18 @@ const Specialist = () => {
         <StaggeredAnimationWrapper>
           {/* Header Section */}
           <motion.div variants={animationVariants.titleVariants}>
-            <Box textAlign="center" mb={8}>
+            <Box
+              sx={{
+                textAlign: "center",
+                mb: 8
+              }}>
               <Box
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                mb={2}
-              >
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  mb: 2
+                }}>
                 <LocalHospitalIcon
                   sx={{
                     fontSize: 32,
@@ -105,7 +110,9 @@ const Specialist = () => {
           </motion.div>
 
           {/* Specialties Grid */}
-          <Grid container spacing={3} mb={6}>
+          <Grid container spacing={3} sx={{
+            mb: 6
+          }}>
             {data?.data?.slice(0, 6).map((specialty: any, index: number) => (
               <Grid size={{ xs: 12, sm: 6, md: 4, lg: 2 }} key={specialty.id}>
                 <motion.div

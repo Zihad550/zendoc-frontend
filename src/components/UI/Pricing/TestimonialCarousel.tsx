@@ -11,7 +11,7 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // Sample testimonial data
 // TODO: integrate the user rating api
@@ -60,29 +60,22 @@ export default function TestimonialCarousel() {
   const isTablet = useMediaQuery(theme.breakpoints.down("lg"));
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(3);
-
-  // Adjust visible count based on screen size
-  useEffect(() => {
-    if (isMobile) {
-      setVisibleCount(1);
-    } else if (isTablet) {
-      setVisibleCount(2);
-    } else {
-      setVisibleCount(3);
-    }
-  }, [isMobile, isTablet]);
+  const visibleCount = isMobile ? 1 : isTablet ? 2 : 3;
+  const maxIndex = Math.max(0, testimonials.length - visibleCount);
+  const safeActiveIndex = Math.min(activeIndex, maxIndex);
 
   const handleNext = () => {
     setActiveIndex(
-      (prevIndex) => (prevIndex + 1) % (testimonials.length - visibleCount + 1),
+      (prevIndex) =>
+        (Math.min(prevIndex, maxIndex) + 1) % (maxIndex + 1),
     );
   };
 
   const handlePrev = () => {
-    setActiveIndex((prevIndex) =>
-      prevIndex === 0 ? testimonials.length - visibleCount : prevIndex - 1,
-    );
+    setActiveIndex((prevIndex) => {
+      const current = Math.min(prevIndex, maxIndex);
+      return current === 0 ? maxIndex : current - 1;
+    });
   };
 
   // Generate stars for rating
@@ -92,8 +85,8 @@ export default function TestimonialCarousel() {
 
   // Get visible testimonials
   const visibleTestimonials = testimonials.slice(
-    activeIndex,
-    activeIndex + visibleCount,
+    safeActiveIndex,
+    safeActiveIndex + visibleCount,
   );
 
   return (
@@ -108,10 +101,10 @@ export default function TestimonialCarousel() {
       >
         <IconButton
           onClick={handlePrev}
-          disabled={activeIndex === 0}
+          disabled={safeActiveIndex === 0}
           sx={{
             color: "primary.main",
-            opacity: activeIndex === 0 ? 0.5 : 1,
+            opacity: safeActiveIndex === 0 ? 0.5 : 1,
           }}
         >
           <ArrowBackIosNewIcon />
@@ -186,10 +179,14 @@ export default function TestimonialCarousel() {
                 </Avatar>
 
                 <Box>
-                  <Typography variant="subtitle1" fontWeight="bold">
+                  <Typography variant="subtitle1" sx={{
+                    fontWeight: "bold"
+                  }}>
                     {testimonial.name}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     {testimonial.role}
                   </Typography>
                   <Typography
@@ -208,11 +205,11 @@ export default function TestimonialCarousel() {
 
         <IconButton
           onClick={handleNext}
-          disabled={activeIndex >= testimonials.length - visibleCount}
+          disabled={safeActiveIndex >= maxIndex}
           sx={{
             color: "primary.main",
             opacity:
-              activeIndex >= testimonials.length - visibleCount ? 0.5 : 1,
+              safeActiveIndex >= maxIndex ? 0.5 : 1,
           }}
         >
           <ArrowForwardIosIcon />
@@ -236,7 +233,7 @@ export default function TestimonialCarousel() {
                 width: 8,
                 height: 8,
                 borderRadius: "50%",
-                bgcolor: activeIndex === index ? "primary.main" : "grey.300",
+                bgcolor: safeActiveIndex === index ? "primary.main" : "grey.300",
                 cursor: "pointer",
                 transition: "all 0.2s ease",
               }}

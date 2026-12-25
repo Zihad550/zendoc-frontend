@@ -271,13 +271,12 @@ const UserDataGrid = ({
           {/* Show email on mobile as secondary text */}
           <Typography
             variant="caption"
-            color="text.secondary"
             sx={{
+              color: "text.secondary",
               display: { xs: 'block', sm: 'none' },
               fontSize: '0.6875rem',
-              lineHeight: 1.2,
-            }}
-          >
+              lineHeight: 1.2
+            }}>
             {(row as ExtendedUser).email}
           </Typography>
         </Box>
@@ -358,12 +357,11 @@ const UserDataGrid = ({
             {/* Show time on mobile as secondary text */}
             <Typography
               variant="caption"
-              color="text.secondary"
               sx={{
+                color: "text.secondary",
                 display: { xs: 'block', sm: 'none' },
-                fontSize: '0.6875rem',
-              }}
-            >
+                fontSize: '0.6875rem'
+              }}>
               {dayjs(value).format('HH:mm')}
             </Typography>
           </Box>
@@ -381,14 +379,12 @@ const UserDataGrid = ({
           return (
             <Typography
               variant="body2"
-              color="text.secondary"
               sx={{
+                color: "text.secondary",
                 fontSize: { xs: '0.75rem', sm: '0.875rem' },
-                display: { xs: 'none', md: 'block' },
-              }}
-            >
-              Never
-            </Typography>
+                display: { xs: 'none', md: 'block' }
+              }}>Never
+                          </Typography>
           );
         return (
           <Box sx={{ display: { xs: 'none', md: 'block' } }}>
@@ -400,9 +396,10 @@ const UserDataGrid = ({
             </Typography>
             <Typography
               variant="caption"
-              color="text.secondary"
-              sx={{ fontSize: '0.6875rem' }}
-            >
+              sx={{
+                color: "text.secondary",
+                fontSize: '0.6875rem'
+              }}>
               {dayjs(value).format('HH:mm')}
             </Typography>
           </Box>

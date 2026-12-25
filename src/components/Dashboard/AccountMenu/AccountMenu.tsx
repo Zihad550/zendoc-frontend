@@ -80,7 +80,7 @@ export default function AccountMenu() {
       <Box sx={{ display: "flex", alignItems: "center", textAlign: "center" }}>
         <Tooltip
           title="Account settings"
-          componentsProps={{
+          slotProps={{
             tooltip: {
               sx: {
                 bgcolor:

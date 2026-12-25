@@ -79,10 +79,13 @@ export default function SpecialtyPricing() {
     <Box>
       <Typography
         variant="body1"
-        color="text.secondary"
         align="center"
-        sx={{ maxWidth: '700px', mx: 'auto', mb: 4 }}
-      >
+        sx={{
+          color: "text.secondary",
+          maxWidth: '700px',
+          mx: 'auto',
+          mb: 4
+        }}>
         Our specialty care services are available as add-ons to any plan or as
         standalone services
       </Typography>
@@ -124,13 +127,17 @@ export default function SpecialtyPricing() {
                 </Avatar>
                 <Box>
                   <Typography variant="h6">{specialty.name}</Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     {specialty.description}
                   </Typography>
                 </Box>
               </Box>
 
-              <Box p={2}>
+              <Box sx={{
+                p: 2
+              }}>
                 <Box
                   sx={{
                     display: 'flex',
@@ -139,7 +146,9 @@ export default function SpecialtyPricing() {
                     mb: 1,
                   }}
                 >
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{
+                    color: "text.secondary"
+                  }}>
                     Per Session
                   </Typography>
                   <Box>
@@ -158,7 +167,9 @@ export default function SpecialtyPricing() {
                       component="span"
                       variant="h6"
                       color="primary"
-                      fontWeight="bold"
+                      sx={{
+                        fontWeight: "bold"
+                      }}
                     >
                       ${specialty.discountedPrice}
                     </Typography>
@@ -174,7 +185,9 @@ export default function SpecialtyPricing() {
                     justifyContent: 'space-between',
                   }}
                 >
-                  <Typography variant="body2" fontWeight="medium">
+                  <Typography variant="body2" sx={{
+                    fontWeight: "medium"
+                  }}>
                     Plan Discount
                   </Typography>
                   <Chip

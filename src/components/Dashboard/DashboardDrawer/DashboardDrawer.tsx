@@ -143,7 +143,12 @@ export default function DashboardDrawer({
                 Welcome to ZenDoc Healthcare!
               </Typography>
             </Box>
-            <Stack direction="row" gap={2} sx={{ alignItems: "center" }}>
+            <Stack
+              direction="row"
+              sx={{
+                gap: 2,
+                alignItems: "center"
+              }}>
               <ModeToggle />
               {/* <Badge badgeContent={4} color="error">
                 <IconButton
@@ -195,43 +200,47 @@ export default function DashboardDrawer({
           onTransitionEnd={handleDrawerTransitionEnd}
           onClose={handleDrawerClose}
           ModalProps={{ keepMounted: true }}
-          PaperProps={{
-            sx: {
-              width: drawerWidth,
-              bgcolor: theme.palette.mode === "dark" ? "#1A1D36" : "white",
-              boxShadow:
-                theme.palette.mode === "dark"
-                  ? "3px 0 16px rgba(0, 0, 0, 0.3)"
-                  : "3px 0 8px rgba(0, 0, 0, 0.1)",
-              borderRight:
-                theme.palette.mode === "dark"
-                  ? "1px solid rgba(255, 255, 255, 0.1)"
-                  : "1px solid #e6eaee",
-            },
-          }}
           sx={{ display: { xs: "block", sm: "none" } }}
+          slotProps={{
+            paper: {
+              sx: {
+                width: drawerWidth,
+                bgcolor: theme.palette.mode === "dark" ? "#1A1D36" : "white",
+                boxShadow:
+                  theme.palette.mode === "dark"
+                    ? "3px 0 16px rgba(0, 0, 0, 0.3)"
+                    : "3px 0 8px rgba(0, 0, 0, 0.1)",
+                borderRight:
+                  theme.palette.mode === "dark"
+                    ? "1px solid rgba(255, 255, 255, 0.1)"
+                    : "1px solid #e6eaee",
+              },
+            }
+          }}
         >
           <SideBar />
         </Drawer>
         <Drawer
           variant="permanent"
-          PaperProps={{
-            sx: {
-              width: drawerWidth,
-              bgcolor: theme.palette.mode === "dark" ? "#1A1D36" : "white",
-              boxShadow:
-                theme.palette.mode === "dark"
-                  ? "2px 0 12px rgba(0, 0, 0, 0.2)"
-                  : "2px 0 5px rgba(0, 0, 0, 0.05)",
-              borderRight:
-                theme.palette.mode === "dark"
-                  ? "1px solid rgba(255, 255, 255, 0.1)"
-                  : "1px solid #e6eaee",
-              zIndex: (theme) => theme.zIndex.appBar - 1,
-            },
-          }}
           sx={{ display: { xs: "none", sm: "block" } }}
           open
+          slotProps={{
+            paper: {
+              sx: {
+                width: drawerWidth,
+                bgcolor: theme.palette.mode === "dark" ? "#1A1D36" : "white",
+                boxShadow:
+                  theme.palette.mode === "dark"
+                    ? "2px 0 12px rgba(0, 0, 0, 0.2)"
+                    : "2px 0 5px rgba(0, 0, 0, 0.05)",
+                borderRight:
+                  theme.palette.mode === "dark"
+                    ? "1px solid rgba(255, 255, 255, 0.1)"
+                    : "1px solid #e6eaee",
+                zIndex: (theme) => theme.zIndex.appBar - 1,
+              },
+            }
+          }}
         >
           <SideBar />
         </Drawer>

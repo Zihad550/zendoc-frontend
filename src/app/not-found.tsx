@@ -27,7 +27,12 @@ const NotFoundPage = () => {
           Oops! Page not found.
         </Typography>
 
-        <Stack direction="row" gap={2} justifyContent="center">
+        <Stack
+          direction="row"
+          sx={{
+            gap: 2,
+            justifyContent: "center"
+          }}>
           <Link href="/">
             <Button variant="outlined" color="primary" startIcon={<HomeIcon />}>
               Home

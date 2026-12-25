@@ -51,7 +51,9 @@ export default function ConsultationDetailsStep({
       <Typography variant="h6" gutterBottom>
         Consultation Details
       </Typography>
-      <Typography variant="body2" color="text.secondary" gutterBottom>
+      <Typography variant="body2" gutterBottom sx={{
+        color: "text.secondary"
+      }}>
         Please provide information about your symptoms and medical history
       </Typography>
 

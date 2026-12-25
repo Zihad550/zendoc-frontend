@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { SxProps } from "@mui/material";
 import { Controller, useFormContext } from "react-hook-form";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
@@ -25,20 +25,21 @@ const PHTimePicker = ({
   sx,
 }: ITimePicker) => {
   const { control, formState } = useFormContext();
+  const [defaultTime] = useState(() => dayjs(new Date().toDateString()));
   const isError = formState.errors[name] !== undefined;
 
   return (
     <Controller
       control={control}
       name={name}
-      defaultValue={dayjs(new Date().toDateString())}
+      defaultValue={defaultTime}
       render={({ field: { onChange, value, ...field } }) => {
         return (
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <TimePicker
               {...field}
               label={label}
-              value={value || Date.now()}
+              value={value || defaultTime}
               onChange={(time) => onChange(time)}
               timezone="system"
               slotProps={{

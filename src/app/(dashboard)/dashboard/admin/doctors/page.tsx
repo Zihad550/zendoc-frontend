@@ -77,7 +77,12 @@ const DoctorsPage = () => {
 
   return (
     <Box>
-      <Stack direction="row" justifyContent="space-between" alignItems="center">
+      <Stack
+        direction="row"
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}>
         <Button onClick={() => setIsModalOpen(true)}>Create New Doctor</Button>
         <DoctorModal open={isModalOpen} setOpen={setIsModalOpen} />
         <TextField
@@ -87,7 +92,9 @@ const DoctorsPage = () => {
         />
       </Stack>
       {!isLoading ? (
-        <Box my={2}>
+        <Box sx={{
+          my: 2
+        }}>
           <DataGrid rows={doctors} columns={columns} />
         </Box>
       ) : (

@@ -110,7 +110,9 @@ const ExportSecurityModal = ({
         {/* Sensitive Data Notice */}
         {hasSensitiveData && (
           <Alert severity="error" icon={<SecurityIcon />} sx={{ mb: 3 }}>
-            <Typography variant="body2" fontWeight="bold">
+            <Typography variant="body2" sx={{
+              fontWeight: "bold"
+            }}>
               This export contains sensitive data including:
             </Typography>
             <Typography variant="body2" component="ul" sx={{ mt: 1, mb: 0 }}>
@@ -128,7 +130,9 @@ const ExportSecurityModal = ({
             <Typography variant="h6" gutterBottom>
               Password Verification
             </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
+            <Typography variant="body2" gutterBottom sx={{
+              color: "text.secondary"
+            }}>
               Please enter your current password to verify your identity.
             </Typography>
             <TextField
@@ -140,22 +144,24 @@ const ExportSecurityModal = ({
               disabled={isVerifying}
               error={!!verificationError}
               helperText={verificationError}
-              InputProps={{
-                endAdornment: (
-                  <InputAdornment position="end">
-                    <IconButton
-                      onClick={() => setShowPassword(!showPassword)}
-                      disabled={isVerifying}
-                      edge="end"
-                    >
-                      {showPassword ? (
-                        <VisibilityOffIcon />
-                      ) : (
-                        <VisibilityIcon />
-                      )}
-                    </IconButton>
-                  </InputAdornment>
-                ),
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position="end">
+                      <IconButton
+                        onClick={() => setShowPassword(!showPassword)}
+                        disabled={isVerifying}
+                        edge="end"
+                      >
+                        {showPassword ? (
+                          <VisibilityOffIcon />
+                        ) : (
+                          <VisibilityIcon />
+                        )}
+                      </IconButton>
+                    </InputAdornment>
+                  ),
+                }
               }}
             />
           </Box>
@@ -165,7 +171,9 @@ const ExportSecurityModal = ({
             <Typography variant="h6" gutterBottom>
               Security Acknowledgments
             </Typography>
-            <Typography variant="body2" color="text.secondary" gutterBottom>
+            <Typography variant="body2" gutterBottom sx={{
+              color: "text.secondary"
+            }}>
               Please acknowledge the following security requirements:
             </Typography>
 
@@ -261,9 +269,13 @@ const ExportSecurityModal = ({
         <Stack
           direction="row"
           spacing={2}
-          justifyContent="flex-end"
-          sx={{ mt: 4, pt: 2, borderTop: '1px solid', borderColor: 'divider' }}
-        >
+          sx={{
+            justifyContent: "flex-end",
+            mt: 4,
+            pt: 2,
+            borderTop: '1px solid',
+            borderColor: 'divider'
+          }}>
           <Button
             variant="outlined"
             onClick={handleClose}

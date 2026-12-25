@@ -101,7 +101,9 @@ const DoctorScheduleSlots = ({ id }: { id: string }) => {
   };
 
   return (
-    <Box mb={5}>
+    <Box sx={{
+      mb: 5
+    }}>
       <Box
         sx={{
           bgcolor:
@@ -121,10 +123,17 @@ const DoctorScheduleSlots = ({ id }: { id: string }) => {
               : "0 2px 8px rgba(0, 0, 0, 0.1)",
         }}
       >
-        <Typography variant="h4" mb={3} color="primary.main">
+        <Typography
+          variant="h4"
+          sx={{
+            mb: 3,
+            color: "primary.main"
+          }}>
           Availability
         </Typography>
-        <Typography variant="h6" fontSize={16}>
+        <Typography variant="h6" sx={{
+          fontSize: 16
+        }}>
           <b>Today: {dateFormatter(currentDate.toISOString()) + " " + today}</b>
         </Typography>
         <Box
@@ -137,7 +146,13 @@ const DoctorScheduleSlots = ({ id }: { id: string }) => {
             mb: 3,
           }}
         />
-        <Stack direction="row" alignItems="center" flexWrap="wrap" gap={2}>
+        <Stack
+          direction="row"
+          sx={{
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 2
+          }}>
           {todaySchedules?.length ? (
             isLoading ? (
               "Loading..."

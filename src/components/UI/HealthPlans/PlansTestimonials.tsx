@@ -10,7 +10,7 @@ import {
   useMediaQuery,
   useTheme,
 } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 // Sample testimonial data
 const testimonials = [
@@ -62,29 +62,22 @@ export default function PlansTestimonials() {
   const isTablet = useMediaQuery(theme.breakpoints.down("lg"));
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState(3);
-
-  // Adjust visible count based on screen size
-  useEffect(() => {
-    if (isMobile) {
-      setVisibleCount(1);
-    } else if (isTablet) {
-      setVisibleCount(2);
-    } else {
-      setVisibleCount(3);
-    }
-  }, [isMobile, isTablet]);
+  const visibleCount = isMobile ? 1 : isTablet ? 2 : 3;
+  const maxIndex = Math.max(0, testimonials.length - visibleCount);
+  const safeActiveIndex = Math.min(activeIndex, maxIndex);
 
   const handleNext = () => {
     setActiveIndex(
-      (prevIndex) => (prevIndex + 1) % (testimonials.length - visibleCount + 1),
+      (prevIndex) =>
+        (Math.min(prevIndex, maxIndex) + 1) % (maxIndex + 1),
     );
   };
 
   const handlePrev = () => {
-    setActiveIndex((prevIndex) =>
-      prevIndex === 0 ? testimonials.length - visibleCount : prevIndex - 1,
-    );
+    setActiveIndex((prevIndex) => {
+      const current = Math.min(prevIndex, maxIndex);
+      return current === 0 ? maxIndex : current - 1;
+    });
   };
 
   // Generate stars for rating
@@ -94,8 +87,8 @@ export default function PlansTestimonials() {
 
   // Get visible testimonials
   const visibleTestimonials = testimonials.slice(
-    activeIndex,
-    activeIndex + visibleCount,
+    safeActiveIndex,
+    safeActiveIndex + visibleCount,
   );
 
   return (
@@ -109,10 +102,10 @@ export default function PlansTestimonials() {
       >
         <IconButton
           onClick={handlePrev}
-          disabled={activeIndex === 0}
+          disabled={safeActiveIndex === 0}
           sx={{
             color: (theme) => theme.palette.mode === "dark" ? "primary.light" : "primary.main",
-            opacity: activeIndex === 0 ? 0.5 : 1,
+            opacity: safeActiveIndex === 0 ? 0.5 : 1,
             backgroundColor: (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.05)" : "transparent",
             "&:hover": {
               backgroundColor: (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.04)",
@@ -196,14 +189,17 @@ export default function PlansTestimonials() {
                 </Avatar>
 
                 <Box>
-                  <Typography variant="subtitle1" fontWeight="bold">
+                  <Typography variant="subtitle1" sx={{
+                    fontWeight: "bold"
+                  }}>
                     {testimonial.name}
                   </Typography>
                   <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 0.5 }}
-                  >
+                    sx={{
+                      color: "text.secondary",
+                      mb: 0.5
+                    }}>
                     {testimonial.plan}
                   </Typography>
                   <Typography
@@ -222,11 +218,11 @@ export default function PlansTestimonials() {
 
         <IconButton
           onClick={handleNext}
-          disabled={activeIndex >= testimonials.length - visibleCount}
+          disabled={safeActiveIndex >= maxIndex}
           sx={{
             color: (theme) => theme.palette.mode === "dark" ? "primary.light" : "primary.main",
             opacity:
-              activeIndex >= testimonials.length - visibleCount ? 0.5 : 1,
+              safeActiveIndex >= maxIndex ? 0.5 : 1,
             backgroundColor: (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.05)" : "transparent",
             "&:hover": {
               backgroundColor: (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.04)",
@@ -254,11 +250,11 @@ export default function PlansTestimonials() {
                 width: 8,
                 height: 8,
                 borderRadius: "50%",
-                bgcolor: activeIndex === index ? "primary.main" : (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.3)" : "grey.300",
+                bgcolor: safeActiveIndex === index ? "primary.main" : (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.3)" : "grey.300",
                 cursor: "pointer",
                 transition: "all 0.2s ease",
                 "&:hover": {
-                  bgcolor: activeIndex === index ? "primary.main" : (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.5)" : "grey.400",
+                  bgcolor: safeActiveIndex === index ? "primary.main" : (theme) => theme.palette.mode === "dark" ? "rgba(255, 255, 255, 0.5)" : "grey.400",
                 },
               }}
             />

@@ -32,19 +32,21 @@ const ErrorFallback = ({ error, resetErrorBoundary }: ErrorFallbackProps) => {
         id="error-title"
         variant="h5"
         component="h2"
-        color="error.main"
         gutterBottom
-        sx={{ fontWeight: 600 }}
-      >
+        sx={{
+          color: "error.main",
+          fontWeight: 600
+        }}>
         Something went wrong
       </Typography>
 
       <Typography
         id="error-description"
         variant="body1"
-        color="text.secondary"
-        sx={{ mb: 3 }}
-      >
+        sx={{
+          color: "text.secondary",
+          mb: 3
+        }}>
         We encountered an unexpected error while loading the user management
         interface. Please try refreshing the page or contact support if the
         problem persists.

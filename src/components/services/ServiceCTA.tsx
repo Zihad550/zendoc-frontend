@@ -78,7 +78,9 @@ const ServiceCTA = () => {
       />
 
       <Container maxWidth="lg" sx={{ position: "relative", zIndex: 2 }}>
-        <Grid container spacing={6} alignItems="center">
+        <Grid container spacing={6} sx={{
+          alignItems: "center"
+        }}>
           <Grid size={{ xs: 12, md: 7 }}>
             <Typography
               component="span"
@@ -182,7 +184,9 @@ const ServiceCTA = () => {
                     mr: 2,
                   }}
                 >
-                  <Typography variant="h4" fontWeight="bold">
+                  <Typography variant="h4" sx={{
+                    fontWeight: "bold"
+                  }}>
                     1
                   </Typography>
                 </Box>
@@ -207,7 +211,9 @@ const ServiceCTA = () => {
                     mr: 2,
                   }}
                 >
-                  <Typography variant="h4" fontWeight="bold">
+                  <Typography variant="h4" sx={{
+                    fontWeight: "bold"
+                  }}>
                     2
                   </Typography>
                 </Box>
@@ -232,7 +238,9 @@ const ServiceCTA = () => {
                     mr: 2,
                   }}
                 >
-                  <Typography variant="h4" fontWeight="bold">
+                  <Typography variant="h4" sx={{
+                    fontWeight: "bold"
+                  }}>
                     3
                   </Typography>
                 </Box>
